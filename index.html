@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KATANA Lab — презентация</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root,.tl{
+  --or:#E8612F; --or-soft:rgba(232,97,47,.14); --cream:#EDE8DF; --alu:#C9CBCE;
+  --bg:#E6E1D8; --ink:#1A1A1A; --ink2:#4b463f; --mute:#8a8378;
+  --win:#F4F0E9; --soft:#EAE4DA; --soft2:#DDD6CA; --pad:#E2DBCF;
+  --line:rgba(26,26,26,.10); --wv:rgba(26,26,26,.26);
+  --knob1:#ffffff; --knob2:#C9CBCE; --hi:rgba(255,255,255,.7);
+  --shadow:rgba(80,55,30,.30); --print:#F8F5EF;
+  --logo:url(img_clean/ktn_logo_dark.png);
+  --quilt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='none' stroke='%231A1A1A' stroke-opacity='.075' stroke-width='1' stroke-dasharray='3 4'%3E%3Cpath d='M0 0L88 88M88 0L0 88'/%3E%3C/g%3E%3C/svg%3E");
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body.dark,.td{
+  --bg:#141414; --ink:#EDE8DF; --ink2:#c2bbaf; --mute:#8d877d;
+  --win:#1C1B1A; --soft:#252422; --soft2:#312f2c; --pad:#2d2b28;
+  --line:rgba(237,232,223,.10); --wv:rgba(237,232,223,.28);
+  --knob1:#5a5a5c; --knob2:#2a2a2b; --hi:rgba(255,255,255,.06);
+  --shadow:rgba(0,0,0,.65); --print:#EFEBE4;
+  --logo:url(img_clean/ktn_logo_light.png);
+  --quilt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='none' stroke='%23EDE8DF' stroke-opacity='.06' stroke-width='1' stroke-dasharray='3 4'%3E%3Cpath d='M0 0L88 88M88 0L0 88'/%3E%3C/g%3E%3C/svg%3E");
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:#d6d0c5;color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;transition:background .5s}
+body.dark{background:#0b0b0b}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);transition:background .5s,color .5s;color:var(--ink)}
+.tex{position:absolute;inset:0;background:var(--noise),var(--quilt),radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.18),transparent 60%);pointer-events:none}
+body.dark .tex{background:var(--noise),var(--quilt),radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.03),transparent 60%)}
+
+/* frame */
+.frame{position:absolute;inset:0;border:22px solid var(--or);pointer-events:none;z-index:40}
+.frame::after{content:"";position:absolute;inset:-14px;border:2px dashed rgba(244,238,228,.9)}
+.hud{font:700 15px/1 "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--ink);min-width:86px;text-align:center}
+.hud b{color:var(--or)}
+.prog{position:absolute;left:22px;right:22px;bottom:22px;height:4px;background:var(--line);z-index:41}
+.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.theme{position:absolute;right:46px;top:44px;z-index:41;width:52px;height:52px;border-radius:50%;background:var(--win);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 8px 20px -10px var(--shadow);color:var(--ink)}
+.theme svg{width:22px;height:22px}
+.theme .sun{display:none} body.dark .theme .sun{display:block} body.dark .theme .moon{display:none}
+.theme small{position:absolute;bottom:-18px;font:700 10px "JetBrains Mono";letter-spacing:.2em;color:var(--mute)}
+
+/* nav */
+.nav{position:absolute;left:52px;right:52px;bottom:30px;height:48px;z-index:42;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nbtn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 26px;border-radius:14px;background:var(--or);color:#FFF8F0;font:700 16px/1 "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 12px 24px -12px rgba(232,97,47,.9),inset 0 -3px 0 rgba(0,0,0,.12);transition:transform .15s,background .2s,opacity .25s}
+.nbtn:hover{background:#d9552a;transform:translateY(-2px)}
+.nbtn:active{transform:scale(.96)}
+.nbtn:disabled{opacity:.3;cursor:default;transform:none;box-shadow:none}
+.nbtn b{font:30px/1 Anton,Oswald,sans-serif;letter-spacing:0;margin-top:-3px}
+.ncen{display:flex;align-items:center;gap:18px;height:48px;padding:0 18px;border-radius:14px;background:var(--win);border:1px solid var(--line);box-shadow:0 10px 22px -16px var(--shadow)}
+.dots{display:flex;align-items:center;gap:4px}
+.dots button{position:relative;width:26px;height:30px;display:grid;place-items:center;border-radius:8px;font:700 0px "JetBrains Mono"}
+.dots button i{display:block;width:10px;height:10px;border-radius:50%;background:var(--soft2);transition:background .2s,width .3s,border-radius .3s}
+.dots button:hover i{background:var(--mute)}
+.dots button.on{width:40px}
+.dots button.on i{width:30px;border-radius:5px;background:var(--or)}
+.dots button[data-t]:hover::after{content:attr(data-t);position:absolute;bottom:58px;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--win);font:700 12px "JetBrains Mono";letter-spacing:.12em;white-space:nowrap;left:50%;translate:-50% 0;pointer-events:none}
+
+/* slides */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .7s ease}
+.slide>*{position:absolute}
+.slide:not(.active) *{animation-play-state:paused!important}
+.slide.active .rise{animation:rise .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 1ms)}
+.slide.active .obj{animation:settle 1.1s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--d,250) * 1ms)}
+.slide.active .print{animation:drop 1s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--d,150) * 1ms)}
+@keyframes rise{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+@keyframes settle{0%{opacity:0;translate:0 -46px;scale:1.07}55%{opacity:1;translate:0 5px;scale:.995}100%{translate:0 0;scale:1}}
+@keyframes drop{0%{opacity:0;translate:0 -30px;scale:1.03}100%{opacity:1;translate:0 0;scale:1}}
+
+/* type */
+.t{margin:0;font-family:Anton,Oswald,"Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;color:var(--or);line-height:.86;letter-spacing:-.005em;white-space:nowrap}
+.t.outline{color:transparent;-webkit-text-stroke:3px var(--or)}
+/* product names: KATANA filled & small, second word huge & hollow */
+.nm{display:flex;align-items:baseline;gap:.1em}
+.nm .k{font-size:var(--k,.36em);color:#E8612F;-webkit-text-stroke:0;line-height:.86}
+.nm .w{color:transparent;-webkit-text-stroke:clamp(2px,.0125em,5.5px) #E8612F;line-height:.86}
+.nm.stk{flex-direction:column;align-items:flex-start;gap:0}
+.nm.stk .k{margin:0 0 .02em .03em}
+.lbl{font:700 16px/1 "JetBrains Mono",monospace;letter-spacing:.34em;text-transform:uppercase;color:var(--or);white-space:nowrap}
+.hand{font-family:Caveat,"Nothing You Could Do","Segoe Print",cursive;font-weight:700;color:var(--ink);line-height:.95;rotate:var(--r,-3deg);white-space:nowrap}
+.p{margin:0;font:500 30px/1.32 Manrope,system-ui,sans-serif;color:var(--ink)}
+.p b{font-weight:800}
+.p.s{font-size:24px;color:var(--ink2)}
+.mono{font-family:"JetBrains Mono",monospace}
+.note{font:600 15px/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--mute)}
+
+/* objects & prints */
+.obj{rotate:var(--r,0deg);filter:drop-shadow(0 34px 26px var(--shadow)) drop-shadow(0 6px 6px rgba(60,40,20,.18));pointer-events:none;user-select:none}
+body.dark .obj{filter:drop-shadow(0 34px 30px rgba(0,0,0,.7)) drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.print{margin:0;background:var(--print);padding:16px 16px 52px;rotate:var(--r,-2deg);box-shadow:0 30px 50px -24px var(--shadow),0 2px 4px rgba(0,0,0,.08)}
+.print img{display:block;width:100%;height:auto}
+.print figcaption{position:absolute;left:18px;bottom:17px;font:700 12px "JetBrains Mono";letter-spacing:.28em;text-transform:uppercase;color:#6d675d}
+.print::before{content:"";position:absolute;top:-20px;left:50%;width:150px;height:40px;margin-left:-75px;background:rgba(232,97,47,.82);rotate:-4deg;box-shadow:0 2px 4px rgba(0,0,0,.12);
+  -webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0),repeating-linear-gradient(0deg,#000 0 4px,transparent 4px 6px);-webkit-mask-composite:source-over}
+.print.cap-r figcaption{left:auto;right:18px}
+.print.tape-l::before{left:12%;rotate:-14deg}
+.print.tape-r::before{left:84%;rotate:10deg}
+
+/* ticker */
+.ticker{left:-60px;right:-60px;height:64px;background:var(--or);rotate:-1.6deg;overflow:hidden;display:flex;align-items:center;z-index:5;box-shadow:0 14px 24px -14px rgba(120,50,20,.6)}
+.ticker::before,.ticker::after{content:"";position:absolute;left:0;right:0;border-top:2px dashed rgba(244,238,228,.8)}
+.ticker::before{top:7px}.ticker::after{bottom:7px}
+.tk{display:flex;white-space:nowrap;animation:tick 38s linear infinite;color:var(--cream);font:34px/1 Anton,Oswald,sans-serif;letter-spacing:.06em}
+.tk span{padding:0 18px}.tk em{font-style:normal;opacity:.7}
+.tk i{font:700 40px/1 Caveat,cursive;padding:0 18px;letter-spacing:0;color:#1A1A1A}
+@keyframes tick{to{translate:-50% 0}}
+
+/* logo */
+.lgo{display:inline-block;background:var(--logo) center/contain no-repeat;aspect-ratio:417/500}
+
+/* ============ UI KIT ============ */
+.win{background:var(--win);color:var(--ink);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 40px 70px -40px var(--shadow),0 18px 30px -24px var(--shadow),inset 0 1px 0 var(--hi);font-family:Manrope,system-ui,sans-serif;transform-origin:0 0}
+.wbar{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line)}
+.wbar .lgo{height:26px}
+.wbar b{font:800 15px Manrope;letter-spacing:.16em}
+.wbar .wmod{font:700 13px "JetBrains Mono";letter-spacing:.24em;color:var(--or);text-transform:uppercase}
+.wdots{display:flex;gap:7px;margin-left:8px}.wdots i{width:12px;height:12px;border-radius:50%;background:var(--soft2)}
+.wdots i:first-child{background:var(--or)}
+.wbody{flex:1;min-height:0;padding:18px;display:flex;flex-direction:column;gap:14px;position:relative}
+.sp{flex:1}
+.row{display:flex;align-items:center;gap:10px}
+.ic{width:18px;height:18px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font:700 15px Manrope;color:var(--ink);white-space:nowrap;transition:background .2s,transform .15s}
+.btn:hover{background:var(--soft2)} .btn:active{transform:scale(.96)}
+.btn.o{background:var(--or);color:#fff;border-color:transparent;box-shadow:0 10px 20px -10px rgba(232,97,47,.9)}
+.btn.o:hover{background:#d9552a}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn.sm .ic{width:15px;height:15px}
+.btn.ico{width:40px;padding:0}
+.btn.on{background:var(--ink);color:var(--win)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;background:var(--soft);font:700 13px Manrope;color:var(--ink2);white-space:nowrap}
+.chip .ic{width:15px;height:15px}
+.chip.o{background:var(--or-soft);color:var(--or)}
+.chip b{color:var(--ink)}
+.s{font-size:12px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase;font-weight:700}
+.pnl{background:var(--soft);border-radius:18px;padding:14px;position:relative}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px;border:1px solid var(--line)}
+.seg button{height:32px;padding:0 14px;border-radius:9px;font:700 13px Manrope;color:var(--mute);transition:.25s}
+.seg button.on{background:var(--win);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+/* wave */
+.wave{position:relative;width:100%;height:100%}
+.wave svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+body.dark .rb:last-child .band{box-shadow:inset 0 0 0 1px rgba(237,232,223,.3)}
+.wave rect{fill:var(--wv)} .wave rect.p{fill:var(--or)}
+.wv-wrap{position:relative;flex:1;min-height:0}
+.slc i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--or);border-radius:2px}
+.slc i b{position:absolute;top:-2px;left:4px;font:700 11px "JetBrains Mono";color:var(--or)}
+.slc i:first-child{display:none}
+.ph{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.ph::before{content:"";position:absolute;top:-4px;left:-5px;border:6px solid transparent;border-top-color:var(--ink)}
+/* pads */
+.pads{display:grid;grid-template-columns:repeat(var(--c,4),1fr);gap:10px}
+.pad{position:relative;aspect-ratio:1;border-radius:14px;background:var(--pad);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08),inset 0 1px 0 var(--hi);font:700 11px "JetBrains Mono";color:var(--mute);display:flex;align-items:flex-end;justify-content:flex-start;padding:8px;transition:background .18s,transform .12s,box-shadow .2s,color .2s;overflow:hidden}
+.pad:hover{background:var(--soft2)}
+.pad.on{background:var(--or);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),0 8px 18px -8px rgba(232,97,47,.8)}
+.pad.hit{transform:scale(.92);background:var(--or);color:#fff;box-shadow:0 0 0 6px rgba(232,97,47,.22),0 10px 24px -6px rgba(232,97,47,.9)}
+.pad.sm{aspect-ratio:auto;height:40px;align-items:center;justify-content:center;padding:0;font-size:12px}
+/* knob/fader */
+.kn{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 10px "JetBrains Mono";letter-spacing:.12em;color:var(--mute)}
+.knob{width:44px;height:44px;border-radius:50%;position:relative;background:radial-gradient(circle at 38% 30%,var(--knob1),var(--knob2) 78%);box-shadow:0 4px 8px rgba(0,0,0,.18),inset 0 -2px 3px rgba(0,0,0,.15)}
+.knob::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from -135deg,var(--or) 0 calc(var(--a) + 135deg),var(--line) 0 270deg,transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));z-index:-1}
+.knob::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:12px;margin-left:-1.5px;border-radius:2px;background:var(--ink);transform-origin:50% 17px;rotate:var(--a)}
+.knob.o::after{background:var(--or)}
+.fd{position:relative;width:34px;height:100%;display:flex;justify-content:center}
+.fd::before{content:"";width:6px;height:100%;border-radius:3px;background:var(--soft2)}
+.fd i{position:absolute;left:3px;width:28px;height:16px;border-radius:5px;background:linear-gradient(var(--knob1),var(--knob2));box-shadow:0 3px 6px rgba(0,0,0,.25);top:calc((1 - var(--v)) * (100% - 16px))}
+.fd i::after{content:"";position:absolute;left:4px;right:4px;top:7px;height:2px;background:var(--or)}
+.xf{display:flex;align-items:center;gap:10px;font:700 12px "JetBrains Mono";color:var(--mute)}
+.xf-t{flex:1;height:8px;border-radius:4px;background:var(--soft2);position:relative}
+.xf-t i{position:absolute;top:-10px;width:22px;height:28px;margin-left:-11px;border-radius:6px;background:linear-gradient(var(--knob1),var(--knob2));box-shadow:0 3px 6px rgba(0,0,0,.25)}
+.xf-t i::after{content:"";position:absolute;top:5px;bottom:5px;left:10px;width:2px;background:var(--or)}
+/* key chip */
+.kc{display:inline-grid;place-items:center;min-width:42px;height:26px;padding:0 8px;border-radius:8px;font:700 12px "JetBrains Mono";color:#1A1A1A;background:hsl(var(--h) 52% 70%)}
+body.dark .kc,.td .kc{background:hsl(var(--h) 40% 58%)}
+
+/* ============ MODULES ============ */
+/* DAW */
+.daw{display:flex;flex-direction:column;gap:14px;height:100%}
+.wbox{height:170px;display:flex;flex-direction:column;gap:10px;flex:none}
+.wbox .wv-wrap{margin:0 4px}
+.dmid{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:stretch}
+.dmid>.pads{width:300px;gap:8px}
+.seq{display:flex;flex-direction:column;gap:9px;justify-content:center;height:100%}
+.sq-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.sq-r{display:grid;grid-template-columns:60px repeat(16,1fr);gap:5px;align-items:center}
+.sq-r span{font:700 11px "JetBrains Mono";letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.st{height:38px;border-radius:8px;background:var(--pad);transition:background .15s,transform .15s;box-shadow:inset 0 -2px 0 rgba(0,0,0,.06)}
+.st:nth-child(4n+6){margin-left:6px}
+.st:hover{background:var(--soft2)}
+.st.on{background:var(--or)}
+.st.cur{box-shadow:0 0 0 2px var(--ink) inset}
+.st.on.cur{transform:scale(1.1)}
+.fx{display:flex;flex-direction:column;justify-content:space-around;align-items:center;gap:10px;padding:14px 16px}
+.tl{position:relative;display:flex;flex-direction:column;gap:4px;padding:10px 14px;flex:1;min-height:0}
+.tl-ruler{display:grid;grid-template-columns:84px repeat(16,1fr);font:700 10px "JetBrains Mono";color:var(--mute)}
+.tl-r{display:grid;grid-template-columns:84px 1fr;align-items:center;flex:1;min-height:0}
+.tl-r span{font:700 11px "JetBrains Mono";color:var(--ink2);letter-spacing:.06em}
+.ln{position:relative;height:100%;border-radius:6px;background:var(--pad)}
+.ln b{position:absolute;top:2px;bottom:2px;border-radius:5px;background:var(--or);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 2px,transparent 2px 6px)}
+.ln b.c1{background-color:var(--ink);opacity:.85}.ln b.c2{background-color:#9fa2a6}.ln b.c3{background-color:rgba(232,97,47,.5)}
+.tl-ph{position:absolute;top:24px;bottom:8px;left:calc(98px + (100% - 112px) * .38);width:2px;background:var(--ink)}
+/* DECK */
+.deck2{display:grid;grid-template-columns:1fr 330px 1fr;gap:14px;height:100%}
+.dk{display:flex;flex-direction:column;gap:10px}
+.dk-h{display:flex;align-items:center;gap:12px}
+.dk-h b{display:block;font:800 16px Manrope}
+.dk-h small{font-size:11px;color:var(--mute);letter-spacing:.08em}
+.dk-l{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--win);display:grid;place-items:center;font:700 15px "JetBrains Mono"}
+.dk-B .dk-l{background:var(--or);color:#fff}
+.gw{position:relative;height:92px;border-radius:12px;background:var(--win);overflow:hidden;padding:6px 0;flex:none;
+  background-image:repeating-linear-gradient(90deg,transparent 0 31px,var(--line) 31px 32px),repeating-linear-gradient(90deg,transparent 0 127px,rgba(232,97,47,.55) 127px 129px)}
+.gw .ph{left:50%;top:0;bottom:0}
+.dk-b{display:flex;gap:14px;flex:1;min-height:0;align-items:center}
+.platter{width:200px;height:200px;flex:none;border-radius:50%;padding:9px;background:linear-gradient(145deg,#e9eaeb,#a9acb0);box-shadow:0 14px 24px -12px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+.td .platter,body.dark .platter{background:linear-gradient(145deg,#6a6b6d,#2b2b2c)}
+.vinyl{width:100%;height:100%;border-radius:50%;position:relative;background:repeating-radial-gradient(circle,#1d1d1d 0 2px,#2a2a2a 2px 3px);animation:spin 1.8s linear infinite;box-shadow:inset 0 0 0 3px #111}
+.vinyl::before{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--or);box-shadow:inset 0 0 0 5px rgba(0,0,0,.08)}
+.vinyl::after{content:"";position:absolute;left:50%;top:10%;width:3px;height:22%;margin-left:-1.5px;background:rgba(237,232,223,.75);border-radius:2px}
+.paused .vinyl{animation-play-state:paused}
+@keyframes spin{to{rotate:360deg}}
+.dk-ctl{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cues{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.loops{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.mixer{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.drop{display:flex;align-items:center;justify-content:center;gap:10px;height:46px;border-radius:12px;background:var(--ink);color:var(--win);font:700 12px "JetBrains Mono";letter-spacing:.2em}
+.drop b{font:30px/1 Anton,Oswald,sans-serif;color:var(--or);letter-spacing:0}
+.drop span:last-child{letter-spacing:.08em;font-family:Manrope;font-size:14px}
+.mx{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px 6px;justify-items:center;flex:1;min-height:0}
+.mx .fd{grid-row:span 2;height:100%}
+/* SPLIT */
+.split{display:flex;flex-direction:column;gap:12px;height:100%}
+.stems{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+.stem{flex:1;min-height:0;display:grid;grid-template-columns:14px 118px 1fr 40px 40px;gap:12px;align-items:center;padding:0 12px;border-radius:14px;background:var(--soft);transition:flex .45s cubic-bezier(.2,.8,.2,1),opacity .35s,padding .45s,margin .45s}
+.stem .sd{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.stem b{font:800 16px Manrope}
+.stem .wave{height:62%}
+.stem .wave rect.p{fill:var(--c)}
+.split[data-n="4"] .stem.six{flex:0;opacity:0;margin-top:-8px;overflow:hidden}
+.ms{height:34px;border-radius:9px;background:var(--win);border:1px solid var(--line);font:700 13px "JetBrains Mono";color:var(--mute);transition:.2s}
+.ms.on{background:var(--ink);color:var(--win)} .ms.solo.on{background:var(--or);color:#fff;border-color:transparent}
+.stem.muted .wave{opacity:.3}
+/* SCAN */
+.scan{display:grid;grid-template-columns:1fr auto;gap:22px;height:100%;align-items:center}
+.sc-l{display:flex;flex-direction:column;gap:14px;height:100%;justify-content:space-between}
+.dropz{border:2px dashed rgba(232,97,47,.6);border-radius:18px;height:96px;display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--or-soft);color:var(--or)}
+.dropz .ic{width:34px;height:34px}
+.dropz b{display:block;font:800 18px Manrope;color:var(--ink)}
+.dropz small{font-size:13px;color:var(--mute)}
+.bpm{display:flex;align-items:flex-end;gap:12px;line-height:.8}
+.bpm b{font:170px/0.8 Anton,Oswald,sans-serif;color:var(--ink)}
+.bpm span{font:700 18px "JetBrains Mono";letter-spacing:.24em;color:var(--or);margin-bottom:6px}
+.keyr{display:flex;align-items:center;gap:12px}
+.keyr b{font:800 26px Manrope}
+.keyr .kc{height:34px;font-size:15px;min-width:54px}
+.cam{display:block}
+.cam path{fill:var(--soft2);stroke:var(--win);stroke-width:3;transition:fill .2s;cursor:pointer}
+.cam path:hover{fill:var(--alu)}
+.cam path.mt{fill:rgba(232,97,47,.38)} .cam path.sel{fill:var(--or)}
+.cam text{font:700 12px "JetBrains Mono";fill:var(--ink2);pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.cam text.sel{fill:#fff}
+.cam .ctr{fill:var(--win);stroke:none}
+.cam .big{font:44px Anton,Oswald,sans-serif;fill:var(--or)}
+/* DOJO lesson */
+.dojo{display:flex;flex-direction:column;gap:14px;height:100%}
+.bstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.bs{display:flex;flex-direction:column;gap:6px;font:700 11px "JetBrains Mono";letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.bs i{height:14px;border-radius:4px;background:var(--b);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);position:relative}
+.bs i::after{content:"";position:absolute;left:4px;right:4px;top:6px;border-top:1px dashed rgba(255,255,255,.55)}
+.bs.done{color:var(--ink2)} .bs.now{color:var(--or)} .bs.now i{outline:3px solid var(--or);outline-offset:2px}
+.bs.lock{opacity:.45}
+.dj-g{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;flex:1;min-height:0}
+.game,.hw{display:flex;flex-direction:column;gap:12px}
+.gt{font:800 22px Manrope}
+.lanes{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.lane{flex:1;min-height:56px;border-radius:14px;background:var(--win);position:relative;overflow:hidden;
+  background-image:repeating-linear-gradient(90deg,var(--soft2) 0 22px,transparent 22px 44px);background-size:100% 4px;background-repeat:repeat-x;background-position:0 calc(100% - 10px);animation:walk calc(var(--t) * 2) linear infinite}
+@keyframes walk{to{background-position:-44px calc(100% - 10px)}}
+.lane span{position:absolute;left:14px;top:10px;font:700 11px "JetBrains Mono";letter-spacing:.12em;color:var(--mute)}
+.ch{position:absolute;left:46%;bottom:16px;width:40px;height:44px;border-radius:20px 20px 14px 14px;background:var(--or);animation:hop var(--t) cubic-bezier(.3,0,.7,1) infinite alternate}
+.ch::before{content:"";position:absolute;left:9px;top:14px;width:22px;height:7px;background:radial-gradient(circle at 3px 3.5px,#1A1A1A 3px,transparent 3.5px),radial-gradient(circle at 19px 3.5px,#1A1A1A 3px,transparent 3.5px)}
+.ch::after{content:"";position:absolute;left:-4px;right:-4px;top:-6px;height:22px;border:4px solid #1A1A1A;border-bottom:0;border-radius:20px 20px 0 0}
+.ch.c2{background:var(--alu)}
+@keyframes hop{to{translate:0 -12px}}
+.tempo{display:flex;align-items:center;gap:14px}
+.tempo b{font:28px Anton,Oswald;min-width:50px;color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:4px;background:var(--soft2);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--or);border:4px solid var(--win);box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--or);border:4px solid var(--win)}
+.res{font:600 14px Manrope;color:var(--mute)} .res.ok{color:var(--or);font-weight:800}
+.hw b.hwt{font:800 22px Manrope}
+.hw p{margin:0;font:500 15px/1.4 Manrope;color:var(--ink2)}
+.chk-l{display:flex;flex-direction:column;gap:8px;margin-top:4px}.chk-l div{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-radius:10px;background:var(--win);font:700 14px Manrope;color:var(--mute)}.chk-l div.d{color:var(--ink)}.chk-l .ic{color:var(--or)}.chk-l i{width:16px;height:16px;border-radius:50%;border:2px solid var(--alu)}
+.unlock{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--alu);font:700 14px Manrope;color:var(--ink2)}
+.unlock .ic{color:var(--or)}
+/* TOYS */
+.toys{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;height:100%}
+.toy{background:var(--win);border:1px solid var(--line);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 22px 40px -30px var(--shadow);transition:transform .3s,box-shadow .3s}
+.toy:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 30px 50px -30px var(--shadow)}
+.pv{flex:1;min-height:0;border-radius:16px;background:var(--soft);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px}
+.toy-h{display:flex;align-items:center;gap:10px;padding:0 4px}
+.toy-h b{font:800 19px Manrope}
+.toy-h .ic{color:var(--or)}
+.toy-h small{margin-left:auto;font:700 11px "JetBrains Mono";color:var(--mute);letter-spacing:.14em}
+.pv-voice .wave{width:42%;height:60%}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;width:40%}
+.notes .pad{aspect-ratio:auto;height:38px;justify-content:center;align-items:center;padding:0;font-size:12px}
+.reels{display:flex;gap:8px}
+.reel{width:76px;height:84px;border-radius:12px;background:var(--win);overflow:hidden;position:relative;box-shadow:inset 0 8px 10px -6px rgba(0,0,0,.18),inset 0 -8px 10px -6px rgba(0,0,0,.18)}
+.reel .strip{display:flex;flex-direction:column;animation:reel var(--sp) cubic-bezier(.5,0,.5,1) infinite}
+.reel .strip span{height:84px;display:grid;place-items:center;font:800 15px Manrope}
+.reel .strip span:nth-child(odd){color:var(--or)}
+@keyframes reel{0%,15%{translate:0 0}30%,45%{translate:0 -84px}60%,75%{translate:0 -168px}90%,100%{translate:0 -252px}}
+.timer{font:44px Anton,Oswald;color:var(--ink);margin-left:6px}
+.timer small{display:block;font:700 10px "JetBrains Mono";letter-spacing:.18em;color:var(--mute)}
+.hands{width:52%;height:90%}
+.hands path{fill:var(--ink);opacity:.82}
+.vsl{display:flex;gap:10px;height:76%}
+.vsl i{width:10px;border-radius:5px;background:var(--soft2);position:relative;overflow:hidden}
+.vsl i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h);background:var(--or);border-radius:5px;animation:vs 2.4s ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes vs{to{height:calc(var(--h) * .35)}}
+.pv-bt{padding:0;gap:0}
+.pv-bt .half{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.pv-bt .half b{font:64px/1 Anton,Oswald}
+.pv-bt .a{background:var(--or);color:#fff} .pv-bt .b{background:var(--ink);color:var(--win)}
+.pv-bt small{font:700 12px "JetBrains Mono";letter-spacing:.3em;opacity:.8}
+.pv-bt .vs{position:absolute;left:50%;top:50%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:var(--win);color:var(--ink);display:grid;place-items:center;font:20px Anton,Oswald}
+.pv-sc .platter{width:120px;height:120px;padding:6px}
+.pv-sc .vinyl{animation:scr 1.6s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes scr{0%{rotate:-50deg}100%{rotate:70deg}}
+.tpad{width:120px;height:84px;border-radius:12px;background:var(--win);border:1px solid var(--line);position:relative;overflow:hidden}
+.tpad i{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--or);top:50%;margin-top:-9px;animation:fing 1.6s cubic-bezier(.45,0,.55,1) infinite alternate;box-shadow:0 0 0 6px rgba(232,97,47,.2)}
+@keyframes fing{from{left:14px}to{left:88px}}
+.kar{width:100%;display:flex;flex-direction:column;gap:6px}
+.kar .kr{display:grid;grid-template-columns:76px 1fr 28px;gap:8px;align-items:center;height:22px;font:700 11px "JetBrains Mono";color:var(--ink2)}
+.kar .kr .wave{height:18px}
+.kar .kr em{font-style:normal;height:22px;border-radius:6px;background:var(--win);display:grid;place-items:center;font-size:10px;color:var(--mute)}
+.kar .kr.off{color:var(--mute);text-decoration:line-through}
+.kar .kr.off .wave{opacity:.25} .kar .kr.off em{background:var(--ink);color:var(--win)}
+.lyr{margin-top:4px;font:700 22px Caveat,cursive;color:var(--ink2)} .lyr b{color:var(--or)}
+/* PACKS */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;min-height:0}
+.pk{display:flex;flex-direction:column;gap:6px;min-height:0}
+.cov{flex:1;min-height:90px;border-radius:16px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.free{position:absolute;left:8px;top:8px;height:24px;padding:0 9px;border-radius:7px;background:var(--win);color:var(--or);font:800 11px Manrope;display:grid;place-items:center}
+.pk b{font:800 15px Manrope;margin-top:4px}
+.pk small{font:600 12px Manrope;color:var(--mute)}
+.pk .row{gap:6px}.pk .btn.sm{flex:1;padding:0 6px;font-size:12px}
+.cv1{background:radial-gradient(circle at 70% 62%,var(--or) 0 24%,transparent 24.5%),repeating-linear-gradient(0deg,#EDE8DF 0 10px,#e2dbcf 10px 12px)}
+.cv2{background:linear-gradient(#b9bcc0,#8f9296);background-image:linear-gradient(#1A1A1A 2px,transparent 2px),linear-gradient(90deg,#1A1A1A 2px,transparent 2px),linear-gradient(#c3c5c8,#8f9296);background-size:28px 28px,28px 28px,100% 100%}
+.cv3{background:repeating-linear-gradient(90deg,#EDE8DF 0 18px,#E8612F 18px 30px,#EDE8DF 30px 34px)}
+.cv4{background:radial-gradient(circle,#E8612F 5px,transparent 5.5px) 0 0/24px 24px,#1A1A1A}
+.cv5{background:repeating-radial-gradient(circle at 30% 70%,#EDE8DF 0 8px,#c9cbce 8px 16px)}
+.cv6{background:repeating-linear-gradient(135deg,#E8612F 0 16px,#1A1A1A 16px 22px)}
+/* SETS */
+.sets{display:flex;flex-direction:column;gap:12px;height:100%}
+.ecurve{height:120px;flex:none;padding:10px 14px}
+.ecurve svg{width:100%;height:100%;display:block;overflow:visible}
+.ecurve .ar{fill:var(--or-soft)} .ecurve .ln2{fill:none;stroke:var(--or);stroke-width:3;stroke-linejoin:round}
+.ecurve circle{fill:var(--win);stroke:var(--or);stroke-width:3}
+.ecurve text{font:700 10px "JetBrains Mono";fill:var(--mute);letter-spacing:.1em}
+.tbl{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+.tr{display:grid;grid-template-columns:34px 1fr 64px 64px 120px;gap:10px;align-items:center;height:42px;padding:0 12px;border-radius:12px;background:var(--soft);font:700 15px Manrope}
+.tr.th{background:none;height:22px;font:700 11px "JetBrains Mono";letter-spacing:.14em;color:var(--mute)}
+.tr .n{font:700 13px "JetBrains Mono";color:var(--mute)}
+.tr .bp{font:700 14px "JetBrains Mono"}
+.en{display:flex;gap:3px}.en i{flex:1;height:10px;border-radius:3px;background:var(--soft2)}.en i.f{background:var(--or)}
+/* REC */
+.rec{display:flex;flex-direction:column;gap:16px;height:100%}
+.rec-top{display:flex;align-items:center;gap:26px}
+.recbtn{width:132px;height:132px;border-radius:50%;background:var(--win);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 14px 30px -14px var(--shadow),inset 0 -4px 0 rgba(0,0,0,.05);flex:none;position:relative}
+.recbtn i{width:74px;height:74px;border-radius:50%;background:var(--or);box-shadow:0 8px 20px -6px rgba(232,97,47,.9);transition:.3s}
+.recbtn::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid rgba(232,97,47,.35);animation:pulse 1.6s ease-out infinite}
+.rec:not(.recording) .recbtn::after{animation:none;opacity:0}
+.rec:not(.recording) .recbtn i{border-radius:50%}
+.rec.recording .recbtn i{border-radius:18px;width:58px;height:58px}
+@keyframes pulse{from{scale:.9;opacity:1}to{scale:1.25;opacity:0}}
+.rec-info{flex:1;display:flex;flex-direction:column;gap:10px}
+.rt{font:60px/1 Anton,Oswald;color:var(--ink)}
+.meter{display:grid;grid-template-columns:repeat(28,1fr);gap:4px;height:20px;position:relative}
+.meter i{border-radius:3px;background:#7bab5a}
+.meter i:nth-child(n+18){background:#e0b23b}.meter i:nth-child(n+24){background:var(--or)}
+.meter::after{content:"";position:absolute;top:-1px;bottom:-1px;right:0;width:40%;background:var(--win);animation:lvl 1.2s steps(6) infinite alternate;opacity:.88}
+.rec:not(.recording) .meter::after{width:96%;animation:none}
+@keyframes lvl{0%{width:60%}30%{width:28%}55%{width:44%}80%{width:18%}100%{width:36%}}
+.rec-w{height:150px;flex:none;display:flex;flex-direction:column}
+.rec-to{display:flex;align-items:center;gap:20px;flex:1;min-height:0}
+.rec-to .hand{font-size:40px}
+.rec-to svg.arr{width:120px;height:60px;color:var(--or)}
+.rec-to .pads{flex:1;max-width:380px}
+.rec-to .pad{aspect-ratio:auto;height:62px}
+/* REMOTE */
+.phone{width:330px;height:580px;border-radius:52px;padding:14px;background:linear-gradient(145deg,#e8e9ea,#a8abaf);box-shadow:0 40px 60px -30px var(--shadow),inset 0 1px 0 #fff}
+body.dark .phone{background:linear-gradient(145deg,#5d5e60,#2a2a2b)}
+.ph-scr{height:100%;border-radius:40px;background:var(--win);padding:44px 18px 22px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.ph-scr::before{content:"";position:absolute;top:12px;left:50%;width:90px;height:22px;margin-left:-45px;border-radius:12px;background:#1A1A1A}
+.ph-st{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:12px;background:var(--or-soft);color:var(--or);font:800 13px Manrope}
+.ph-st i{width:9px;height:9px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(232,97,47,.25);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.ph-scr .pads{gap:9px}
+.ph-scr .row .btn{flex:1;height:48px}
+.schema{display:flex;align-items:center;gap:0}
+.sn{display:flex;flex-direction:column;align-items:center;gap:10px;font:700 13px "JetBrains Mono";letter-spacing:.16em;color:var(--ink2);text-transform:uppercase}
+.sn .bx{width:96px;height:96px;border-radius:26px;background:var(--win);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 18px 30px -20px var(--shadow)}
+.sn .ic{width:44px;height:44px;color:var(--ink)}
+.lk{flex:1;position:relative;height:96px;display:grid;place-items:center;align-self:flex-start}
+.lk::before{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:3px dashed var(--or);animation:dash 1s linear infinite}
+.lk span{position:relative;width:52px;height:52px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center}
+.lk span .ic{width:26px;height:26px}
+.lk small{position:absolute;top:100%;margin-top:4px;font:700 12px "JetBrains Mono";letter-spacing:.14em;color:var(--mute);white-space:nowrap}
+/* LIBRARY */
+.lib{display:grid;grid-template-columns:260px 1fr;gap:16px;height:100%}
+.lib-side{display:flex;flex-direction:column;gap:8px}
+.fold{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;font:800 16px Manrope;color:var(--ink2)}
+.fold .ic{width:22px;height:22px;color:var(--mute)}
+.fold.on{background:var(--soft);color:var(--ink)} .fold.on>.ic{color:var(--or)}
+.ok{display:flex;align-items:center;gap:6px;width:100%;margin-left:32px;font:700 12px Manrope;color:#5d8b45}
+.ok .ic{width:15px;height:15px;color:#5d8b45}
+.lib-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lib-main>.row b{font:800 22px Manrope}
+.fr{display:grid;grid-template-columns:30px 1fr 64px 58px 30px;gap:12px;align-items:center;height:48px;padding:0 14px;border-radius:12px;background:var(--soft);font:700 15px Manrope}
+.fr .ic{color:var(--mute)} .fr .bp{font:700 13px "JetBrains Mono";color:var(--ink2)}
+.fr .dn{color:#5d8b45}
+/* APP (slide 3) */
+.app{display:grid;grid-template-columns:262px 1fr;flex:1;min-height:0}
+.tabs{display:flex;flex-direction:column;gap:4px;padding:14px 12px;border-right:1px solid var(--line);background:linear-gradient(var(--soft),transparent 120%)}
+.tab{display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;border-radius:14px;font:800 15px Manrope;letter-spacing:.02em;color:var(--ink2);transition:background .25s,color .25s,transform .2s;text-align:left}
+.tab .ic{width:22px;height:22px;color:var(--mute);transition:color .25s}
+.tab small{margin-left:auto;font:700 11px "JetBrains Mono";color:var(--mute);letter-spacing:.1em}
+.tab:hover{background:var(--soft2);transform:translateX(3px)}
+.tab.on{background:var(--or);color:#fff;box-shadow:0 12px 22px -12px rgba(232,97,47,.9)}
+.tab.on .ic,.tab.on small{color:#fff}
+.mstage{position:relative;overflow:hidden}
+.mini{position:absolute;inset:0;padding:22px;opacity:0;pointer-events:none;translate:28px 0;transition:opacity .45s ease,translate .55s cubic-bezier(.2,.8,.2,1)}
+.mini.on{opacity:1;pointer-events:auto;translate:0 0}
+.mini-in{height:100%;display:flex;flex-direction:column;gap:14px}
+.mini-h{display:flex;align-items:baseline;gap:16px;flex:none}
+.mini-h b{font:72px/0.86 Anton,Oswald,sans-serif;color:var(--or);text-transform:uppercase;--k:30px}
+.mini-h>span{font:600 18px Manrope;color:var(--ink2)}
+.mini-c{flex:1;min-height:0;position:relative}
+/* SLASH (slide 5) */
+.slash{border-radius:28px;background:var(--win);border:1px solid var(--line);box-shadow:0 40px 70px -40px var(--shadow)}
+.sl-wv{position:absolute;left:24px;top:24px;right:24px;height:226px;border-radius:20px;background:var(--soft)}
+.sl-wv .chip{position:absolute;left:16px;top:14px}
+.sl-wv .s{position:absolute;right:18px;top:22px}
+.seg8{position:absolute;top:80px;height:150px;width:115px;overflow:hidden;will-change:transform}
+.seg8 .inner{position:absolute;top:0;height:100%;width:920px}
+.seg8 .wave rect{fill:var(--wv)}
+.seg8.cut .wave rect{fill:var(--or)}
+.blade{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.blade path{fill:none;stroke-linecap:round}
+.sl-pads .pad{position:absolute;width:220px;height:150px;aspect-ratio:auto;align-items:flex-end}
+.sl-pads .pad .wave{position:absolute;left:14px;right:14px;top:22px;height:70px;width:auto;opacity:0;transition:opacity .3s}
+.sl-pads .pad.on .wave{opacity:1}
+.sl-pads .pad.on .wave rect{fill:rgba(255,255,255,.85)}
+.sl-pads .pad span{font-size:13px}
+.capt{font:700 13px "JetBrains Mono";letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+
+/* ============ SLIDE-SPECIFIC ============ */
+.facts{display:flex;flex-direction:column;gap:14px}
+.fact{display:flex;align-items:center;gap:18px;font:700 26px Manrope}
+.fact .ic{width:30px;height:30px;color:var(--or)}
+.fact em{width:58px;height:58px;border-radius:18px;background:var(--win);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 12px 24px -16px var(--shadow)}
+.bul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.bul li{position:relative;padding-left:34px;font:600 23px/1.3 Manrope;color:var(--ink)}
+.bul li::before{content:"";position:absolute;left:0;top:14px;width:20px;height:3px;background:var(--or);border-radius:2px}
+.bul.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 30px}
+.steps{display:flex;flex-direction:column;gap:22px}
+.stp{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:start}
+.stp em{font:66px/0.8 Anton,Oswald;color:var(--or);font-style:normal}
+.stp b{display:block;font:800 22px Manrope;margin-bottom:4px}
+.stp span{font:500 18px/1.35 Manrope;color:var(--ink2)}
+.ribbon{display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+.rb{padding-right:22px;display:flex;flex-direction:column;gap:12px}
+.rb .band{height:54px;background:var(--b);position:relative;box-shadow:inset 0 -6px 8px -6px rgba(0,0,0,.25)}
+.rb:first-child .band{border-radius:10px 0 0 10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.rb:last-child .band{border-radius:0 10px 10px 0}
+.rb{padding-right:0}
+.rb .band::after{content:"";position:absolute;left:0;right:0;top:25px;border-top:2px dashed rgba(255,255,255,.55)}
+.rb:first-child .band::after{border-color:rgba(0,0,0,.18)}
+.rb .txt{padding:0 18px 0 2px}
+.rb .lv{font:700 13px "JetBrains Mono";letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.rb h4{margin:12px 0 10px;font:42px/1 Anton,Oswald;text-transform:uppercase;color:var(--ink)}
+.rb p{margin:0;font:500 20px/1.35 Manrope;color:var(--ink2)}
+.rb.hl h4{color:var(--or)}
+.mininote{display:flex;gap:40px}
+.mininote div{display:flex;align-items:center;gap:12px;font:600 19px Manrope;color:var(--ink2)}
+.mininote .ic{width:24px;height:24px;color:var(--or)}
+.who{display:flex;flex-direction:column;gap:22px}
+.who div{display:grid;grid-template-columns:70px 1fr;align-items:baseline}
+.who em{font:700 18px "JetBrains Mono";letter-spacing:.2em;color:var(--or);font-style:normal}
+.who b{font:var(--wf,54px)/1.1 Anton,Oswald;text-transform:uppercase;color:var(--ink);font-weight:400}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.wave3{position:relative;padding-top:0}
+.wave3 .num{font:190px/0.8 Anton,Oswald;color:var(--or)}
+.wave3 .wl{font:700 15px "JetBrains Mono";letter-spacing:.3em;color:var(--mute);margin:18px 0 0}
+.wave3 h4{margin:96px 0 18px;font:800 26px Manrope}
+.wave3 .chips{display:flex;flex-wrap:wrap;gap:10px}
+.wave3 .chips span{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;background:var(--win);border:1px solid var(--line);font:800 18px Manrope;box-shadow:0 12px 24px -18px var(--shadow)}
+.wave3 .chips .ic{color:var(--or);width:20px;height:20px}
+.track{left:92px;right:92px;height:3px;border-top:3px dashed var(--ink);opacity:.5}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--or);box-shadow:0 0 0 8px var(--bg),0 0 0 10px var(--or)}
+.tagbox{rotate:var(--r)}
+.tagbox img{width:100%;display:block}
+.tagbox .hand{position:absolute;rotate:0deg;color:#1A1A1A}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="tex"></div>
+
+  <!-- 01 COVER -->
+  <section class="slide">
+    <div class="lgo rise" style="left:96px;top:86px;height:132px;--d:0"></div>
+    <div class="lbl rise" style="left:240px;top:118px;--d:120">SAMPLE / DJ / SCHOOL</div>
+    <div class="lbl rise" style="left:240px;top:150px;--d:180;color:var(--mute)">ПРЕЗЕНТАЦИЯ ПРОЕКТА</div>
+    <h1 class="t nm stk rise" style="left:90px;top:250px;font-size:460px;--k:180px;--d:120"><span class="k">KATANA</span><span class="w">LAB</span></h1>
+    <img class="obj" src="img_web/00_cover_katana.webp" alt="" style="left:1150px;top:150px;width:700px;--r:-7deg;--d:380">
+    <div class="hand rise" style="left:790px;top:770px;font-size:72px;--d:650">режь звук. собирай. играй.</div>
+    <div class="ticker" style="bottom:122px"><div class="tk"></div></div>
+  </section>
+
+  <!-- 02 WHY -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:70px">00 / EAZY DJ</div>
+    <figure class="print tape-l" style="left:110px;top:170px;width:820px;--r:-3deg"><img src="img_web/p2_01_dj_white_void.jpg" alt=""><figcaption>концепт-визуализация</figcaption></figure>
+    <h2 class="t nm stk rise" style="left:1010px;top:150px;font-size:360px;--k:150px;--d:100"><span class="k">EAZY</span><span class="w">DJ</span></h2>
+    <p class="p rise" style="left:1016px;top:620px;width:800px;--d:250;color:var(--ink2)">техника EAZY DJ от KATANA Lab</p>
+    <div class="hand rise" style="left:1010px;top:730px;font-size:66px;--r:-3deg;--d:450">диджеинг ещё никогда<br>не был таким лёгким</div>
+  </section>
+
+  <!-- 03 ALL IN ONE -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:58px">KATANA LAB / ОДНА ПРОГРАММА</div>
+    <h2 class="t rise" style="left:90px;top:122px;font-size:138px;--d:80">ВСЁ В ОДНОМ МЕСТЕ</h2>
+    <div class="hand rise" style="left:1400px;top:96px;font-size:56px;--d:500;--r:-4deg">все модули —<br>в одном окне</div>
+    <svg class="rise" style="left:1420px;top:196px;width:90px;height:90px;--d:600;rotate:-20deg" viewBox="0 0 110 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M100 10C60 14 26 40 22 104"/><path d="M8 88l14 18 16-16"/></svg>
+    <div class="win rise" id="app" style="left:92px;top:282px;width:1736px;height:718px;--d:200">
+      <div class="wbar"><span class="lgo"></span><b>KATANA LAB</b><span class="wmod" id="appmod">/ KATANA DAW</span><span class="sp"></span><span class="chip o"><i data-ic="offline"></i>офлайн</span><span class="chip"><i data-ic="lock"></i>файлы на компьютере</span><span class="wdots"><i></i><i></i><i></i></span></div>
+      <div class="app"><nav class="tabs" id="tabs"></nav><div class="mstage" id="mstage"></div></div>
+    </div>
+  </section>
+
+  <!-- 04 DAW -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:70px">01 / KATANA DAW</div>
+    <h2 class="t nm stk rise" style="left:86px;top:104px;font-size:330px;--k:88px;--d:80"><span class="k">KATANA</span><span class="w">DAW</span></h2>
+    <div class="hand rise" style="left:100px;top:478px;font-size:52px;--d:400">студия семплинга. ядро.</div>
+    <ul class="bul rise" style="left:100px;top:560px;width:540px;--d:300">
+      <li>Нарезка по ударам или по сетке — сразу на пэды</li>
+      <li>Подгонка под BPM: растянуть или сжать темп</li>
+      <li>Тональность меняется, темп остаётся</li>
+      <li>Эффекты</li>
+      <li>Экспорт в WAV и MP3</li>
+    </ul>
+    <img class="obj" src="img_web/01_daw_sampler.webp" alt="" style="left:400px;top:830px;width:230px;--r:9deg;--d:600">
+    <div class="win rise" data-mod="daw" style="left:680px;top:90px;width:1148px;height:910px;--d:200"></div>
+  </section>
+
+  <!-- 05 SLASH -->
+  <section class="slide" id="s-slash">
+    <div class="lbl rise" style="left:96px;top:70px">01 / KATANA SLASH</div>
+    <h2 class="t nm rise" style="left:88px;top:104px;font-size:196px;--k:84px;--d:80"><span class="k">KATANA</span><span class="w">SLASH</span></h2>
+    <div class="hand rise" style="left:1240px;top:118px;font-size:52px;--d:450;--r:-4deg">один росчерк режет семпл<br>на 8 частей и кладёт на пэды</div>
+    <div class="slash rise" id="slash" style="left:92px;top:316px;width:1000px;height:684px;--d:200"></div>
+    <div class="capt rise" style="left:1144px;top:316px;--d:300">светлая тема</div>
+    <div class="win tl rise" data-mod="daw" data-mini="1" style="left:1140px;top:346px;width:1300px;height:550px;scale:.52;--d:350"></div>
+    <div class="capt rise" style="left:1144px;top:660px;--d:400">тёмная тема</div>
+    <div class="win td rise" data-mod="daw" data-mini="1" style="left:1140px;top:690px;width:1300px;height:550px;scale:.52;--d:450"></div>
+  </section>
+
+  <!-- 06 DECK -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:70px">02 / KATANA DECK</div>
+    <h2 class="t nm rise" style="left:88px;top:104px;font-size:200px;--k:84px;--d:80"><span class="k">KATANA</span><span class="w">DECK</span></h2>
+    <div class="hand rise" style="left:98px;top:296px;font-size:46px;--d:400">диджейский пульт в браузере</div>
+    <ul class="bul cols rise" style="left:100px;top:376px;width:1000px;--d:300">
+      <li>Hot cues и лупы</li><li>Эффекты в такт</li><li>Бит из KATANA DAW можно взять в сет</li>
+      <li>Запись микса, MIDI</li><li>Вокал убирается на лету</li>
+    </ul>
+    <figure class="print tape-r cap-r" style="left:1310px;top:66px;width:480px;--r:4deg;--d:150"><img src="img_web/p2_03_dj_concrete.jpg" alt=""><figcaption>концепт-визуализация</figcaption></figure>
+    <img class="obj" src="img_web/02_deck_turntable.webp" alt="" style="left:1150px;top:250px;width:230px;--r:-12deg;--d:500">
+    <div class="win rise" data-mod="deck" style="left:92px;top:486px;width:1736px;height:514px;--d:220"></div>
+  </section>
+
+  <!-- 07 SPLIT + SCAN -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:70px">03 / KATANA SPLIT</div>
+    <h2 class="t nm stk rise" style="left:88px;top:100px;font-size:200px;--k:58px;--d:80"><span class="k">KATANA</span><span class="w">SPLIT</span></h2>
+    <p class="p rise" style="left:96px;top:340px;width:840px;font-size:26px;--d:250">Делит трек на стемы нейросетью на самом компьютере.</p>
+    <img class="obj" src="img_web/03_split_vinyl.webp" alt="" style="left:650px;top:96px;width:220px;--r:8deg;--d:500">
+    <div class="win rise" data-mod="split" style="left:92px;top:404px;width:848px;height:512px;--d:200"></div>
+    <div class="lbl rise" style="left:984px;top:70px;--d:60">04 / KATANA SCAN</div>
+    <h2 class="t nm stk rise" style="left:976px;top:100px;font-size:200px;--k:58px;--d:140"><span class="k">KATANA</span><span class="w">SCAN</span></h2>
+    <p class="p rise" style="left:984px;top:340px;width:560px;font-size:26px;--d:300">Определяет темп и тональность трека.</p>
+    <img class="obj" src="img_web/04_scan_metronome.webp" alt="" style="left:1600px;top:76px;width:170px;--r:-6deg;--d:600">
+    <div class="win rise" data-mod="scan" style="left:980px;top:404px;width:848px;height:512px;--d:260"></div>
+    <div class="hand rise" style="left:560px;top:930px;font-size:44px;--r:-1.5deg;--d:700">оба модуля работают внутри KATANA Lab и отдельными страницами</div>
+  </section>
+
+  <!-- 08 DOJO -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:70px">KATANA DOJO / SCHOOL</div>
+    <h2 class="t nm rise" style="left:88px;top:104px;font-size:200px;--k:84px;--d:80"><span class="k">KATANA</span><span class="w">DOJO</span></h2>
+    <div class="hand rise" style="left:98px;top:290px;font-size:46px;--d:400">школа диджеинга и семплинга для детей</div>
+    <p class="p rise" style="left:100px;top:380px;width:560px;font-size:25px;--d:250">Обучение в три этапа.</p>
+    <div class="steps rise" style="left:100px;top:500px;width:560px;--d:350">
+      <div class="stp"><em>1</em><div><b>Дома, без пульта</b><span>пробует в игровой форме</span></div></div>
+      <div class="stp"><em>2</em><div><b>В школе</b><span>учится на настоящих пультах</span></div></div>
+      <div class="stp"><em>3</em><div><b>В программе</b><span>отрабатывает навыки, делает домашку и открывает новые возможности</span></div></div>
+    </div>
+    <figure class="print tape-l" style="left:1330px;top:62px;width:470px;--r:3.5deg;--d:150"><img src="img_web/13_people_kid_learning.jpg" alt=""><figcaption>концепт-визуализация</figcaption></figure>
+    <img class="obj" src="img_web/05_dojo_controller.webp" alt="" style="left:1060px;top:240px;width:250px;--r:-8deg;--d:520">
+    <div class="win rise" data-mod="dojo" style="left:720px;top:430px;width:1108px;height:570px;--d:220"></div>
+  </section>
+
+  <!-- 09 BELTS -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:70px">KATANA DOJO / BELTS</div>
+    <h2 class="t rise" style="left:88px;top:104px;font-size:230px;--d:80">ПОЯСА</h2>
+    <div class="hand rise" style="left:100px;top:330px;font-size:50px;--d:400">от первого ритма до полного сета</div>
+    <img class="obj" src="img_web/05b_dojo_belts.webp" alt="" style="left:1090px;top:120px;width:720px;--r:-4deg;--d:300">
+    <div class="ribbon rise" id="ribbon" style="left:92px;top:500px;width:1736px;--d:250"></div>
+    <div class="mininote rise" style="left:96px;top:900px;--d:500">
+      <div><i data-ic="shield"></i>Ограничитель громкости для защиты слуха</div>
+      <div><i data-ic="send"></i>Домашка сохраняется в файл и уходит учителю</div>
+    </div>
+  </section>
+
+  <!-- 10 TOYS -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:70px">06 / KATANA TOYS</div>
+    <h2 class="t nm rise" style="left:88px;top:104px;font-size:200px;--k:84px;--d:80"><span class="k">KATANA</span><span class="w">TOYS</span></h2>
+    <div class="hand rise" style="left:1060px;top:180px;font-size:56px;--d:400;--r:-5deg">поиграть со звуком</div>
+    <img class="obj" src="img_web/06_toys_console.webp" alt="" style="left:1560px;top:64px;width:250px;--r:9deg;--d:500">
+    <div class="rise" data-mod="toys" style="left:92px;top:360px;width:1736px;height:640px;--d:200"></div>
+  </section>
+
+  <!-- 11 PACKS + SETS -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:70px">07 / KATANA PACKS</div>
+    <h2 class="t nm rise" style="left:88px;top:104px;font-size:200px;--k:84px;--d:80"><span class="k">KATANA</span><span class="w">PACKS</span></h2>
+    <p class="p rise" style="left:96px;top:300px;width:800px;font-size:26px;--d:250">Паки семплов: можно прослушать и загрузить на пэды.</p>
+    <div class="win rise" data-mod="packs" style="left:92px;top:380px;width:848px;height:620px;--d:200"></div>
+    <div class="lbl rise" style="left:984px;top:70px;--d:60">08 / KATANA SETS</div>
+    <h2 class="t nm rise" style="left:976px;top:104px;font-size:200px;--k:84px;--d:140"><span class="k">KATANA</span><span class="w">SETS</span></h2>
+    <p class="p rise" style="left:984px;top:300px;width:620px;font-size:26px;--d:300">Сборка сета по темпу, тональности и энергии.</p>
+    <img class="obj" src="img_web/08_sets_crate.webp" alt="" style="left:1610px;top:80px;width:210px;--r:7deg;--d:550">
+    <div class="win rise" data-mod="sets" style="left:980px;top:380px;width:848px;height:620px;--d:260"></div>
+  </section>
+
+  <!-- 12 REC + REMOTE -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:70px">09 / KATANA REC</div>
+    <h2 class="t nm rise" style="left:88px;top:110px;font-size:190px;--k:72px;--d:80"><span class="k">KATANA</span><span class="w">REC</span></h2>
+    <p class="p rise" style="left:96px;top:300px;width:700px;font-size:26px;--d:250">Записал голос или звук — и сразу на пэды.</p>
+    <img class="obj" src="img_web/09_rec_microphone.webp" alt="" style="left:660px;top:64px;width:150px;--r:-8deg;--d:550">
+    <div class="win rise" data-mod="rec" style="left:92px;top:380px;width:900px;height:620px;--d:200"></div>
+    <div class="lbl rise" style="left:1064px;top:70px;--d:60">10 / KATANA REMOTE</div>
+    <h2 class="t nm rise" style="left:1056px;top:116px;font-size:180px;--k:70px;--d:140"><span class="k">KATANA</span><span class="w">REMOTE</span></h2>
+    <p class="p rise" style="left:1064px;top:300px;width:700px;font-size:26px;--d:300">Телефон становится пультом для ноутбука.</p>
+    <div class="rise" data-mod="phone" style="left:1064px;top:380px;--d:280"></div>
+    <div class="rise" data-mod="schema" style="left:1440px;top:520px;width:390px;--d:400"></div>
+    <div class="hand rise" style="left:1470px;top:770px;font-size:44px;--d:650;--r:-4deg">пэды и кроссфейдер<br>прямо в руке</div>
+  </section>
+
+  <!-- 13 OFFLINE -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:70px">11 / ОФЛАЙН</div>
+    <h2 class="t rise" style="left:88px;top:110px;font-size:140px;--d:80">ТВОИ ТРЕКИ<br>ОСТАЮТСЯ У ТЕБЯ</h2>
+    <img class="obj" src="img_web/11_offline_usb.webp" alt="" style="left:1530px;top:70px;width:270px;--r:12deg;--d:500">
+    <div class="facts rise" style="left:100px;top:440px;width:700px;gap:26px;--d:250">
+      <div class="fact" style="font-size:23px;align-items:flex-start"><em data-ic="download" style="flex:none"></em><span style="padding-top:14px">Ставится как приложение и работает без интернета</span></div>
+      <div class="fact" style="font-size:23px;align-items:flex-start"><em data-ic="folder" style="flex:none"></em><span style="padding-top:2px">Помнит папку с музыкой и сам подгружает её после перезапуска</span></div>
+      <div class="fact" style="font-size:23px;align-items:flex-start"><em data-ic="lock" style="flex:none"></em><span style="padding-top:2px">Стемы, BPM и тональность считаются на самом компьютере — без сервера</span></div>
+    </div>
+    <div class="note rise" style="left:100px;top:900px;--d:450">* лучше всего работает в Chrome и Edge</div>
+    <div class="win rise" data-mod="lib" style="left:860px;top:400px;width:968px;height:560px;--d:200"></div>
+  </section>
+
+  <!-- 14 WHO -->
+  <section class="slide">
+    <figure class="print tape-l" style="left:96px;top:110px;width:1060px;--r:-2.5deg"><img src="img_web/p2_06_crowd_flash.jpg" alt=""><figcaption>концепт-визуализация</figcaption></figure>
+    <div class="lbl rise" style="left:1244px;top:110px;--d:100">ДЛЯ КОГО</div>
+    <h2 class="t rise" style="left:1236px;top:150px;font-size:220px;--d:150">ДЛЯ<br>КОГО</h2>
+    <div class="who rise" style="left:1244px;top:548px;width:600px;--d:350;--wf:46px">
+      <div><em>01</em><b>Диджеи и битмейкеры</b></div>
+      <div><em>02</em><b>Дети и школы</b></div>
+      <div><em>03</em><b>Все, кто хочет поиграть со звуком</b></div>
+    </div>
+    <div class="ticker" style="bottom:118px"><div class="tk"></div></div>
+  </section>
+
+  <!-- 15 ROADMAP -->
+  <section class="slide">
+    <div class="lbl rise" style="left:96px;top:70px">ДОРОЖНАЯ КАРТА</div>
+    <h2 class="t rise" style="left:88px;top:104px;font-size:180px;--d:80">ДОРОЖНАЯ КАРТА</h2>
+    <div class="hand rise" style="left:1240px;top:830px;font-size:56px;--d:500;--r:-4deg">сначала ядро —<br>потом всё вокруг</div>
+    <div class="track rise" style="top:616px;--d:300"></div>
+    <div class="road rise" id="road" style="left:100px;top:400px;width:1720px;--d:350"></div>
+  </section>
+
+  <!-- 16 CREDITS -->
+  <section class="slide">
+    <div class="lgo rise" style="left:100px;top:96px;height:150px;--d:0"></div>
+    <div class="lbl rise" style="left:260px;top:140px;--d:100">SAMPLE / DJ / SCHOOL</div>
+    <h2 class="t nm stk rise" style="left:90px;top:300px;font-size:380px;--k:150px;--d:150"><span class="k">KATANA</span><span class="w">LAB</span></h2>
+    <div class="tagbox obj" style="left:860px;top:250px;width:980px;--r:-6deg;--d:400">
+      <img src="img_web/12_credits_tag.webp" alt="">
+      <div class="hand" style="left:39%;top:24%;font-size:104px">by Rebis</div>
+      <div class="hand" style="left:46%;top:55%;font-size:88px;rotate:-3deg">Max Troid</div>
+    </div>
+    <div class="ticker" style="bottom:122px"><div class="tk"></div></div>
+  </section>
+
+  <div class="frame"></div>
+  <div class="prog"><i id="progbar"></i></div>
+  <nav class="nav" id="nav" aria-label="Навигация по слайдам">
+    <button class="nbtn" id="prevBtn" aria-label="Предыдущий слайд"><b>←</b>назад</button>
+    <div class="ncen"><div class="dots" id="dots"></div><div class="hud" id="hud">01 / 16</div></div>
+    <button class="nbtn" id="nextBtn" aria-label="Следующий слайд">далее<b>→</b></button>
+  </nav>
+  <button class="theme" id="themeBtn" title="Тема (T)" aria-label="Переключить тему">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <small>T</small>
+  </button>
+</div>
+
+<script>
+(() => {
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- icons ---------- */
+const I={
+play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>',
+stop:'<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none"/>',
+knife:'<path d="M3.5 20.5 17 7c1.6-1.6 3.2-1.2 2.6.8L9 19.5z"/><path d="M3.5 20.5 6 19"/>',
+pads:'<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',
+disc:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/>',
+split:'<circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.2 8.5 20 17M8.2 15.5 20 7"/>',
+scan:'<path d="M3.5 16a8.5 8.5 0 1 1 17 0"/><path d="M12 16l4.5-5.5"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/>',
+belt:'<path d="M3 9.5h18v4H3z"/><path d="M10 13.5 7.5 20M14 13.5 16.5 20"/><rect x="10" y="8.5" width="4" height="6" rx="1"/>',
+toy:'<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r="1.1" fill="currentColor"/><circle cx="17.8" cy="13.6" r="1.1" fill="currentColor"/>',
+box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M11 18.5h2"/>',
+laptop:'<rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2 19h20"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a4.5 4.5 0 0 1 6.4 0"/><circle cx="12" cy="19.2" r="1.1" fill="currentColor"/>',
+offline:'<path d="M2.5 9a14 14 0 0 1 6-3.2M14 5.6A14 14 0 0 1 21.5 9M5.5 12.5a9.5 9.5 0 0 1 4-2.3M8.8 16a4.5 4.5 0 0 1 6.4 0"/><path d="M3.5 3.5l17 17"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.5 3 13.5 0 17M12 3.5c-3 3.5-3 13.5 0 17"/>',
+folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+file:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/>',
+music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+upload:'<path d="M12 16V5M7 10l5-5 5 5M5 19h14"/>',
+download:'<path d="M12 4v11M7 10l5 5 5-5M5 19h14"/>',
+send:'<path d="M4 12 20 4l-6 16-3-6z"/><path d="M11 14l9-10"/>',
+shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+sort:'<path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/>',
+cam:'<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/>',
+keys:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/>',
+touch:'<rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M7 14c2.5-3.5 7.5-3.5 10 0"/>',
+star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]||''}</svg>`;
+
+/* ---------- generators ---------- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function W(seed,n=120,play=0,cls=''){
+  const r=rng(seed*7919+3);let s='';
+  for(let i=0;i<n;i++){const x=i/n;
+    const env=.3+.7*Math.pow(Math.abs(Math.sin(x*Math.PI*(1.6+seed%4*.7)+seed)),.6);
+    let a=env*(.42+.58*r()); if(i%12===0)a=Math.min(1,a+.3);
+    const h=Math.max(5,a*94);
+    s+=`<rect x="${i*5+1}" y="${(50-h/2).toFixed(1)}" width="3" height="${h.toFixed(1)}" rx="1.5"${x<play?' class="p"':''}/>`;}
+  return `<div class="wave ${cls}"><svg viewBox="0 0 ${n*5} 100" preserveAspectRatio="none">${s}</svg></div>`;
+}
+const slices=k=>`<div class="slc">${Array.from({length:k},(_,i)=>`<i style="left:${(i/k*100).toFixed(2)}%"><b>${i+1}</b></i>`).join('')}</div>`;
+const P=(n,cols,lab=[],on=[],cls='')=>`<div class="pads ${cls}" style="--c:${cols}">${Array.from({length:n},(_,i)=>`<button class="pad${on.includes(i)?' on':''}"><span>${lab[i]||''}</span></button>`).join('')}</div>`;
+const K=(l,a=0,o)=>`<div class="kn"><div class="knob${o?' o':''}" style="--a:${a}deg"></div>${l}</div>`;
+const FD=v=>`<div class="fd"><i style="--v:${v}"></i></div>`;
+const kh=k=>((parseInt(k)-1)*30+15)%360;
+const KC=k=>`<span class="kc" style="--h:${kh(k)}">${k}</span>`;
+const bar=(name,extra='')=>`<div class="wbar"><span class="lgo"></span><b>KATANA ${name.toUpperCase()}</b><span class="sp"></span>${extra}<span class="wdots"><i></i><i></i><i></i></span></div>`;
+
+function SEQ(rows){return `<div class="seq">${rows.map(([n,p])=>`<div class="sq-r"><span>${n}</span>${[...p].map(c=>`<button class="st${c==='1'?' on':''}"></button>`).join('')}</div>`).join('')}</div>`}
+function TL(){
+  const tr=['Drums','Bass','Keys','Vox chop','Perc','Pads','FX','Rec'];const r=rng(42);
+  return `<div class="pnl tl"><div class="tl-ruler"><span></span>${Array.from({length:16},(_,i)=>`<i>${i+1}</i>`).join('')}</div>${
+    tr.map((t,k)=>{let x=r()*12,cl='';while(x<90){const w=7+r()*22;if(x+w>100)break;cl+=`<b class="c${(k+Math.floor(x))%4}" style="left:${x.toFixed(1)}%;width:${w.toFixed(1)}%"></b>`;x+=w+2+r()*12}
+      return `<div class="tl-r"><span>${t}</span><div class="ln">${cl}</div></div>`}).join('')}<i class="tl-ph"></i></div>`;
+}
+
+/* ---------- module builders ---------- */
+const B={};
+B.daw=(o={})=>`<div class="daw">
+  <div class="row">
+    <button class="btn o ico" title="Play">${ic('play')}</button><button class="btn ico">${ic('stop')}</button>
+    <span class="chip"><b>92</b>&nbsp;BPM</span><span class="chip">A минор</span>
+    <div class="seg"><button class="on">По ударам</button><button>По сетке</button></div>
+    <button class="btn">${ic('knife')}На пэды</button>
+    <span class="sp"></span>
+    ${o.mini?'':`<span class="chip">Темп ±</span><span class="chip">Тон −2</span>`}
+    <button class="btn">${ic('download')}WAV / MP3</button>
+  </div>
+  <div class="pnl wbox">
+    <div class="row"><span class="chip">${ic('file')}soft_keys_92.wav</span><span class="sp"></span><span class="mono s">8 кусков</span></div>
+    <div class="wv-wrap">${W(7,200,.42)}${slices(8)}<i class="ph" style="left:42%"></i></div>
+  </div>
+  <div class="dmid">
+    ${P(16,4,['KICK','SNR','HAT','CLAP','S1','S2','S3','S4','S5','S6','S7','S8','VOX','FX','BASS','KEYS'],[0,4,6,9,12])}
+    <div class="pnl">${SEQ([['Kick','1000100010001000'],['Snare','0000100000001000'],['Hat','1010101010101011'],['Keys','1000001000100000'],['Vox','0000000100000010']])}</div>
+    <div class="pnl fx">${K('REVERB',40,1)}${K('DELAY',-30)}${K('FILTER',90,1)}</div>
+  </div>
+  ${o.mini?'':TL()}
+</div>`;
+
+const deck=(s,title,bpm,key,seed,play,paused)=>`<div class="pnl dk dk-${s}${paused?' paused':''}">
+  <div class="dk-h"><span class="dk-l">${s}</span><div><b>${title}</b><small class="mono">${bpm} BPM · ${key}</small></div><span class="sp"></span><span class="mono s">${s==='A'?'−2:41':'−4:05'}</span></div>
+  <div class="gw">${W(seed,110,play)}<i class="ph"></i></div>
+  <div class="dk-b">
+    <div class="platter"><div class="vinyl"></div></div>
+    <div class="dk-ctl">
+      <span class="mono s">Hot cues</span>
+      <div class="cues">${[1,2,3,4].map(n=>`<button class="pad sm${n<3&&s==='A'||n===1&&s==='B'?' on':''}">${n}</button>`).join('')}</div>
+      <span class="mono s">Loop</span>
+      <div class="loops">${[1,2,4,8].map(n=>`<button class="btn sm${n===4&&s==='A'?' on':''}">${n}</button>`).join('')}</div>
+      <div class="row" style="margin-top:4px"><button class="btn" style="flex:1">Cue</button><button class="btn o tgl" style="flex:1.4">${ic('play')}${paused?'Play':'Пауза'}</button></div>
+    </div>
+  </div>
+</div>`;
+B.deck=()=>`<div class="deck2">
+  ${deck('A','Медленный город',124,'8A',3,.46,false)}
+  <div class="pnl mixer">
+    <div class="drop"><span>ДО ДРОПА</span><b>8</b><span>тактов</span></div>
+    <div class="mx">${K('HI',20)}${FD(.78)}${FD(.62)}${K('HI',-10)}${K('MID',0)}${K('MID',30)}${K('LOW',-40,1)}${K('FILTER',70,1)}${K('FILTER',0)}${K('LOW',10)}</div>
+    <div class="xf"><span>A</span><div class="xf-t"><i style="left:38%"></i></div><span>B</span></div>
+    <div class="row"><button class="btn sm" style="flex:1">FX в такт</button><button class="btn sm" style="flex:1">Без вокала</button><button class="btn sm o">● REC</button></div>
+  </div>
+  ${deck('B','Оранжевый свет',124,'9A',9,.12,true)}
+</div>`;
+
+const STEMS=[['Вокал','#E8612F',0],['Ударные','var(--ink)',0],['Бас','#8d9196',0],['Гитара','#c98b4a',1],['Пианино','#b29f86',1],['Остальное','#c9cbce',0]];
+B.split=()=>`<div class="split" data-n="4">
+  <div class="row"><div class="seg seg-st"><button class="on" data-n="4">4 стема</button><button data-n="6">6 стемов</button></div><span class="chip o">${ic('lock')}на компьютере</span><span class="sp"></span><button class="btn o">${ic('pads')}На пэды</button></div>
+  <div class="row"><span class="chip">${ic('music')}Медленный город.mp3</span><span class="sp"></span><span class="mono s">готово ✓</span></div>
+  <div class="stems">${STEMS.map(([n,c,six],i)=>`<div class="stem${six?' six':''}" style="--c:${c}"><span class="sd"></span><b>${n}</b>${W(20+i,90,.38)}<button class="ms">M</button><button class="ms solo">S</button></div>`).join('')}</div>
+</div>`;
+
+function CAM(size,sel,match){
+  const c=size/2,R1=c-2,R2=c*.69,R3=c*.4,pt=(r,a)=>[(c+r*Math.cos(a)).toFixed(1),(c+r*Math.sin(a)).toFixed(1)];
+  const sec=(ro,ri,a0,a1)=>{const[a,b]=pt(ro,a0),[d,e]=pt(ro,a1),[f,g]=pt(ri,a1),[h,k]=pt(ri,a0);return `M${a} ${b}A${ro} ${ro} 0 0 1 ${d} ${e}L${f} ${g}A${ri} ${ri} 0 0 0 ${h} ${k}Z`};
+  let s='';
+  for(let i=0;i<12;i++){const n=i===0?12:i,am=(i*30-90)*Math.PI/180,a0=am-Math.PI/12,a1=am+Math.PI/12;
+    [['B',R1,R2],['A',R2,R3]].forEach(([L,ro,ri])=>{const k=n+L,cl=k===sel?'sel':match.includes(k)?'mt':'';const[tx,ty]=pt((ro+ri)/2,am);
+      s+=`<path class="${cl}" d="${sec(ro,ri,a0,a1)}"/><text class="${k===sel?'sel':''}" x="${tx}" y="${ty}">${k}</text>`;});}
+  s+=`<circle class="ctr" cx="${c}" cy="${c}" r="${R3-4}"/><text class="big" x="${c}" y="${c-6}">${sel}</text><text x="${c}" y="${c+26}">CAMELOT</text>`;
+  return `<svg class="cam" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${s}</svg>`;
+}
+B.scan=()=>`<div class="scan">
+  <div class="sc-l">
+    <div class="dropz">${ic('upload')}<div><b>Перетащи трек сюда</b><small>или нажми, чтобы выбрать файл</small></div></div>
+    <div class="bpm"><b>124</b><span>BPM</span></div>
+    <div class="keyr">${KC('8A')}<b>Ля минор</b></div>
+    <div class="row"><button class="btn sm">${ic('disc')}В KATANA Deck</button><button class="btn sm">${ic('list')}В KATANA Sets</button></div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:12px">${CAM(330,'8A',['7A','9A','8B'])}<span class="mono s">подходят: 7A · 9A · 8B</span></div>
+</div>`;
+
+const BELTS=[['WHITE BELT','#F3EFE7'],['YELLOW BELT','#E7C04A'],['ORANGE BELT','#E8612F'],['GREEN BELT','#5E8A4E'],['BLUE BELT','#3F6EA8'],['BROWN BELT','#7A4A2B'],['BLACK BELT','#1A1A1A']];
+B.dojo=()=>`<div class="dojo">
+  <div class="bstrip">${BELTS.map(([n,c],i)=>`<div class="bs ${i<1?'done':i===1?'now':'lock'}" style="--b:${c}"><i></i>${i<1?'✓ ':''}${n}</div>`).join('')}</div>
+  <div class="dj-g">
+    <div class="pnl game">
+      <div class="row"><span class="lbl" style="font-size:12px">Игра · битматчинг</span><span class="sp"></span><span class="chip">${ic('lock')}Sync выключен</span></div>
+      <b class="gt">Пусть шагают в ногу</b>
+      <div class="lanes">
+        <div class="lane" style="--t:${(60/112).toFixed(3)}s"><span>ТРЕК 1</span><div class="ch"></div></div>
+        <div class="lane l2" style="--t:${(60/100).toFixed(3)}s"><span>ТРЕК 2</span><div class="ch c2"></div></div>
+      </div>
+      <div class="tempo"><span class="mono s">Темп</span><input type="range" min="90" max="130" value="100" aria-label="Темп"><b class="tv">100</b></div>
+      <div class="row"><button class="btn o chk">${ic('check')}Проверить</button><span class="res">Подвинь ползунок, пока шаги не совпадут</span></div>
+    </div>
+    <div class="pnl hw">
+      <span class="lbl" style="font-size:12px">Домашнее задание</span>
+      <b class="hwt">Сведи два трека на слух</b>
+      <p>Три перехода без Sync. Запиши микс — он сохранится в файл.</p>
+      <span class="chip" style="align-self:flex-start">${ic('file')}домашка · урок 4</span>
+      <div class="chk-l">${[['Переход 1',1],['Переход 2',1],['Переход 3',0]].map(([t,d])=>`<div class="${d?'d':''}">${d?ic('check'):'<i></i>'}${t}</div>`).join('')}</div>
+      <span class="sp"></span>
+      <button class="btn o">${ic('send')}Отправить учителю</button>
+      <div class="unlock">${ic('lock')}Откроется: эффект Echo</div>
+    </div>
+  </div>
+</div>`;
+
+const HANDS=`<svg class="hands" viewBox="0 0 200 120"><g><path d="M30 118c-6-22-4-40 2-52l-8-30c-1-6 7-8 9-2l9 26 1-40c0-6 9-6 9 0l1 38 6-42c1-6 9-5 9 1l-3 42 9-32c2-6 10-4 8 2l-10 40c8 4 14 2 22-6 4-4 10 0 7 5-10 14-20 24-30 30l2 20z"/><path d="M170 118c6-22 4-40-2-52l8-30c1-6-7-8-9-2l-9 26-1-40c0-6-9-6-9 0l-1 38-6-42c-1-6-9-5-9 1l3 42-9-32c-2-6-10-4-8 2l10 40c-8 4-14 2-22-6-4-4-10 0-7 5 10 14 20 24 30 30l-2 20z" opacity=".55"/></g></svg>`;
+const TOYS=[
+ ['mic','Голос в инструмент','VOICE',`<div class="pv pv-voice">${W(11,44,.6)}<div class="notes">${['До','Ре','Ми','Соль'].map((n,i)=>`<button class="pad${i%2?'':' on'}">${n}</button>`).join('')}</div></div>`],
+ ['dice','Рулетка ремикса','REMIX',`<div class="pv pv-rl"><div class="reels">${[2.8,3.4,4.1].map((sp,j)=>`<div class="reel"><div class="strip" style="--sp:${sp}s">${['Бас','Бит','Вокал','Клавиши','Бас'].slice(j%2).concat(['Бас']).slice(0,4).map(w=>`<span>${w}</span>`).join('')}</div></div>`).join('')}</div><div class="timer">0:60<small>ТАЙМЕР</small></div></div>`],
+ ['cam','Руки через веб-камеру','CAM',`<div class="pv">${HANDS}<div class="vsl"><i style="--h:80%;--dl:0s"></i><i style="--h:55%;--dl:-.8s"></i><i style="--h:90%;--dl:-1.5s"></i></div></div>`],
+ ['keys','Батл на одной клавиатуре','BATTLE',`<div class="pv pv-bt"><div class="half a"><b>3</b><small>A S D</small></div><div class="half b"><b>2</b><small>J K L</small></div><span class="vs">VS</span></div>`],
+ ['touch','Скретч на тачпаде','SCRATCH',`<div class="pv pv-sc"><div class="platter"><div class="vinyl"></div></div><div class="tpad"><i></i></div></div>`],
+ ['music','Караоке на стемах','KARAOKE',`<div class="pv"><div class="kar">${[['Вокал',1],['Ударные',0],['Бас',0],['Остальное',0]].map(([n,off],i)=>`<div class="kr${off?' off':''}"><span>${n}</span>${W(30+i,40,.5)}<em>${off?'M':'·'}</em></div>`).join('')}<div class="lyr">и снова <b>ла-ла-ла</b> в такт</div></div></div>`]
+];
+B.toys=()=>`<div class="toys">${TOYS.map(([i,t,k,pv])=>`<div class="toy">${pv}<div class="toy-h">${ic(i)}<b>${t}</b><small>${k}</small></div></div>`).join('')}</div>`;
+
+const PACKS=[['Утро на балконе','Lo-fi',84,1],['Бетон','Техно',128,0],['Мягкие клавиши','Хаус',122,1],['Пыльные барабаны','Хип-хоп',90,0],['Стеклянный сад','Эмбиент',70,1],['Оранжевый бас','Брейкс',140,0]];
+B.packs=(o={})=>`<div class="split" style="gap:14px">
+  <div class="row"><div class="seg"><button class="on">Все</button><button>Бесплатные</button><button>Мои</button></div><span class="sp"></span><span class="chip">${ic('box')}6 паков</span></div>
+  <div class="packs">${PACKS.slice(0,o.n||6).map(([n,g,b,f],i)=>`<div class="pk"><div class="cov cv${i+1}">${f?'<span class="free">Бесплатно</span>':''}</div><b>${n}</b><small>${g} · ${b} BPM</small><div class="row"><button class="btn sm">${ic('play')}Слушать</button><button class="btn sm o">На пэды</button></div></div>`).join('')}</div>
+</div>`;
+
+const TRACKS=[['Бумажные крылья',123,'8B',6],['Ночная смена',126,'10A',8],['Северный ветер',120,'7A',3],['Оранжевый свет',125,'9A',7],['Медленный город',122,'8A',5],['Тёплый бетон',124,'9B',7]];
+const HARM=[2,4,0,5,3,1];
+const curve=list=>{const w=700,h=100,n=list.length,pts=list.map((t,i)=>[20+i*(w-40)/(n-1),h-8-(t[3]/10)*(h-16)]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path class="ar" d="${d}L${pts[n-1][0]} ${h}L${pts[0][0]} ${h}Z"/><path class="ln2" d="${d}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6"/>`).join('')}<text x="0" y="8">ЭНЕРГИЯ</text></svg>`;};
+B.sets=()=>`<div class="sets">
+  <div class="pnl ecurve">${curve(TRACKS)}</div>
+  <div class="tbl"><div class="tr th"><span>#</span><span>ТРЕК</span><span>BPM</span><span>ТОН</span><span>ЭНЕРГИЯ</span></div>
+    <div class="rows" style="display:flex;flex-direction:column;gap:6px">${TRACKS.map((t,i)=>`<div class="tr" data-i="${i}"><span class="n">${i+1}</span><span>${t[0]}</span><span class="bp">${t[1]}</span>${KC(t[2])}<span class="en">${Array.from({length:10},(_,k)=>`<i class="${k<t[3]?'f':''}"></i>`).join('')}</span></div>`).join('')}</div>
+  </div>
+  <div class="row"><button class="btn sortb">${ic('sort')}Отсортировать гармонично</button><span class="sp"></span><button class="btn o">${ic('download')}Экспорт для клуба</button></div>
+</div>`;
+
+const ARR=`<svg class="arr" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M6 40C30 6 70 6 104 30"/><path d="M90 16l16 14-20 8"/></svg>`;
+B.rec=()=>`<div class="rec recording">
+  <div class="rec-top"><button class="recbtn" title="Запись"><i></i></button>
+    <div class="rec-info"><span class="mono s">● идёт запись · микрофон</span><b class="rt">00:12</b><div class="meter">${'<i></i>'.repeat(28)}</div></div></div>
+  <div class="pnl rec-w"><div class="row" style="margin-bottom:8px"><span class="chip">${ic('mic')}голос_01.wav</span><span class="sp"></span><span class="mono s">нарезано: 6</span></div><div class="wv-wrap">${W(21,150,1)}${slices(6)}</div></div>
+  <div class="rec-to"><div class="hand" style="--r:-6deg">на пэды</div>${ARR}${P(8,4,['S1','S2','S3','S4','S5','S6','',''],[0,1,2,3,4,5])}</div>
+</div>`;
+B.phone=()=>`<div class="phone"><div class="ph-scr">
+  <div class="ph-st"><i></i>Подключено к ноутбуку</div>
+  ${P(9,3,['KICK','SNR','HAT','S1','S2','S3','VOX','FX','LOOP'],[1,4])}
+  <div class="xf"><span>A</span><div class="xf-t"><i style="left:46%"></i></div><span>B</span></div>
+  <div class="row"><button class="btn">Cue</button><button class="btn o">${ic('play')}Play</button></div>
+</div></div>`;
+B.schema=()=>`<div class="schema"><div class="sn"><div class="bx">${ic('phone')}</div>телефон</div><div class="lk"><span>${ic('wifi')}</span><small>одна сеть Wi-Fi</small></div><div class="sn"><div class="bx">${ic('laptop')}</div>ноутбук</div></div>`;
+B.remote=()=>`<div style="display:flex;align-items:center;justify-content:center;gap:80px;height:100%"><div style="scale:.8;margin:-64px -33px">${B.phone()}</div><div style="width:400px">${B.schema()}</div></div>`;
+
+const FILES=[['Северный ветер.mp3',120,'7A'],['Оранжевый свет.wav',125,'9A'],['Медленный город.mp3',122,'8A'],['Бумажные крылья.flac',123,'8B'],['Ночная смена.mp3',126,'10A'],['Тёплый бетон.wav',124,'9B']];
+B.lib=()=>`<div class="lib">
+  <div class="lib-side"><span class="mono s" style="padding:4px 14px 6px">Папки</span>
+    <div class="fold on">${ic('folder')}Музыка<span class="ok">${ic('check')}Доступ сохранён</span></div>
+    <div class="fold">${ic('folder')}Семплы</div><div class="fold">${ic('folder')}Записи</div><div class="fold">${ic('folder')}Сеты</div>
+  </div>
+  <div class="lib-main">
+    <div class="row" style="height:40px"><b>Музыка</b><span class="mono s">6 файлов</span><span class="sp"></span><span class="chip o">${ic('offline')}Офлайн</span></div>
+    <div class="tr th" style="grid-template-columns:30px 1fr 64px 58px 30px;padding:0 14px"><span></span><span>ФАЙЛ</span><span>BPM</span><span>ТОН</span><span></span></div>
+    ${FILES.map(f=>`<div class="fr">${ic('music')}<span>${f[0]}</span><span class="bp">${f[1]}</span>${KC(f[2])}<span class="dn">${ic('check')}</span></div>`).join('')}
+    <span class="mono s" style="margin-top:6px">BPM и тональность посчитаны на этом компьютере</span>
+  </div>
+</div>`;
+
+const NAMES={daw:'DAW',deck:'Deck',split:'Split',scan:'Scan',dojo:'Dojo',toys:'Toys',packs:'Packs',sets:'Sets',rec:'Rec',lib:'Library'};
+
+/* render windows */
+$$('[data-mod]').forEach(el=>{
+  const m=el.dataset.mod, mini=!!el.dataset.mini;
+  if(el.classList.contains('win')){
+    const extra = mini ? `<span class="chip o">${el.classList.contains('td')?'тёмная':'светлая'}</span>` : '';
+    el.innerHTML = bar(NAMES[m]||m, extra) + `<div class="wbody">${B[m]({mini})}</div>`;
+  } else el.innerHTML = B[m]();
+});
+
+/* app (slide 3) */
+const TABS=[['daw','DAW','pads','семплинг и пэды'],['deck','Deck','disc','диджейский пульт'],['split','Split','split','стемы нейросетью'],['scan','Scan','scan','BPM и тональность'],['dojo','Dojo','belt','школа для детей'],['toys','Toys','toy','поиграть со звуком'],['packs','Packs','box','паки семплов'],['sets','Sets','list','сборка сета'],['rec','Rec','mic','запись на пэды'],['remote','Remote','phone','телефон — пульт']];
+$('#tabs').innerHTML=TABS.map(([k,n,i],j)=>`<button class="tab${j?'':' on'}" data-t="${k}">${ic(i)}<span>KATANA ${n}</span><small>${String(j+1).padStart(2,'0')}</small></button>`).join('');
+$('#mstage').innerHTML=TABS.map(([k,n,i,d],j)=>`<div class="mini${j?'':' on'}" data-m="${k}"><div class="mini-in"><div class="mini-h"><b class="nm"><span class="k">KATANA</span><span class="w">${n}</span></b><span>${d}</span></div><div class="mini-c"><div class="fit">${k==='daw'?B.daw({mini:1}):B[k]()}</div></div></div></div>`).join('');
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
+  $$('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $$('.mini').forEach(x=>x.classList.toggle('on',x.dataset.m===t.dataset.t));
+  $('#appmod').textContent='/ '+t.querySelector('span').textContent.toUpperCase();
+});
+
+/* fit mini contents into their box */
+function fitMinis(){ $$('.mini-c').forEach(box=>{const f=box.firstElementChild;f.style.scale='';f.style.width='100%';f.style.height='100%';
+  const bw=box.clientWidth,bh=box.clientHeight;
+  // natural size check: allow content to overflow then scale
+  const nh=Math.max(f.scrollHeight,1);
+  if(nh>bh+2){const s=bh/nh;f.style.transformOrigin='0 0';f.style.scale=s;f.style.width=(bw/s)+'px';f.style.height=nh+'px'}else{f.style.height='100%'}
+});}
+
+/* icons in static markup */
+$$('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',ic(e.dataset.ic)));
+
+/* ribbon (belts) */
+const BELT_TXT=[['Ритм','ритм и структура трека'],['Битматчинг','на слух, Sync заблокирован'],['Громкость','громкость и EQ, первые переходы'],['Фразировка','такты и фразы'],['Гармония','гармоническое сведение'],['Семплинг','свой бит из семплов'],['Мастер','эффекты, скретч, полный сет']];
+$('#ribbon').innerHTML=BELTS.map(([n,c],i)=>`<div class="rb${i===6?' hl':''}" style="--b:${c}"><div class="band"></div><div class="txt"><div class="lv">0${i+1} · ${n}</div><h4>${BELT_TXT[i][0]}</h4><p>${BELT_TXT[i][1]}</p></div></div>`).join('');
+
+/* roadmap */
+const ROAD=[['Ядро',[['pads','KATANA DAW'],['split','KATANA Split'],['scan','KATANA Scan']]],['Сцена и школа',[['disc','KATANA Deck'],['belt','KATANA Dojo'],['mic','KATANA Rec']]],['Игры и инструменты',[['toy','KATANA Toys'],['box','KATANA Packs'],['list','KATANA Sets'],['phone','KATANA Remote']]]];
+$('#road').innerHTML=ROAD.map(([h,ch],i)=>`<div class="wave3"><div class="row" style="align-items:flex-end;gap:18px"><span class="num">0${i+1}</span><span class="wl">ВОЛНА</span></div><span class="dot" style="position:absolute;left:10px;top:200px"></span><h4>${h}</h4><div class="chips">${ch.map(([ii,n])=>`<span>${ic(ii)}${n}</span>`).join('')}</div></div>`).join('');
+
+/* tickers */
+const unit='<span>SAMPLE</span><em>·</em><span>SLICE</span><em>·</em><span>PLAY</span><em>·</em><i>a higher state</i><em>·</em><span>KATANA LAB ♡</span><em>·</em>';
+$$('.tk').forEach(t=>t.innerHTML=unit.repeat(4)+unit.repeat(4));
+
+/* ---------- slash scene ---------- */
+const SL=$('#slash');
+(function buildSlash(){
+  const wv=W(5,184,0);
+  let h=`<div class="sl-wv"><span class="chip">${ic('file')}vox_chop.wav</span><span class="mono s">удар → 8 пэдов</span><div style="position:absolute;left:16px;top:56px;width:920px;height:150px;opacity:.22">${wv}${slices(8)}</div></div>`;
+  for(let i=0;i<8;i++) h+=`<div class="seg8" data-i="${i}" style="left:${40+i*115}px"><div class="inner" style="left:${-i*115}px">${wv}</div></div>`;
+  h+=`<div class="sl-pads">${Array.from({length:8},(_,i)=>{const c=i%4,r=i>>2;return `<button class="pad" data-i="${i}" style="left:${30+c*240}px;top:${300+r*176}px">${W(50+i,22,1)}<span>S${i+1}</span></button>`}).join('')}</div>`;
+  h+=`<svg class="blade" viewBox="0 0 1000 684"><defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#E8612F" stop-opacity="0"/><stop offset=".5" stop-color="#E8612F"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+    <path id="bladeGlow" d="M-20 262 Q 480 150 1020 40" stroke="rgba(232,97,47,.35)" stroke-width="22"/>
+    <path id="bladeLine" d="M-20 262 Q 480 150 1020 40" stroke="url(#bg1)" stroke-width="5"/></svg>`;
+  SL.innerHTML=h;
+})();
+const segs=$$('.seg8',SL), spads=$$('.sl-pads .pad',SL), bl=$('#bladeLine'), bg=$('#bladeGlow');
+const BL=bl.getTotalLength(); [bl,bg].forEach(p=>{p.style.strokeDasharray=BL;p.style.strokeDashoffset=BL});
+let slT=[]; const later=(f,t)=>slT.push(setTimeout(f,t));
+function slashReset(){slT.forEach(clearTimeout);slT=[];segs.forEach(s=>{s.getAnimations().forEach(a=>a.cancel());s.style.opacity=1;s.classList.remove('cut')});spads.forEach(p=>p.classList.remove('on','hit'));[bl,bg].forEach(p=>{p.getAnimations().forEach(a=>a.cancel());p.style.strokeDashoffset=BL;p.style.opacity=1})}
+function slashFinal(){slashReset();segs.forEach(s=>s.style.opacity=0);spads.forEach(p=>p.classList.add('on'));}
+function slashRun(){
+  slashReset();
+  later(()=>{[bl,bg].forEach(p=>p.animate([{strokeDashoffset:BL,opacity:1},{strokeDashoffset:0,opacity:1,offset:.6},{strokeDashoffset:-BL*.15,opacity:0}],{duration:620,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'}))},500);
+  later(()=>segs.forEach((s,i)=>{s.classList.add('cut');s.animate([{transform:'none'},{transform:`translate(${(i-3.5)*9}px,${i%2?16:-16}px) rotate(${i%2?4:-4}deg)`}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})}),820);
+  segs.forEach((s,i)=>later(()=>{
+    const c=i%4,r=i>>2, x0=40+i*115+57.5, y0=155, x1=30+c*240+110, y1=300+r*176+75;
+    s.animate([{transform:`translate(${(i-3.5)*9}px,${i%2?16:-16}px) rotate(${i%2?4:-4}deg)`,opacity:1},{transform:`translate(${(x1-x0)*.5}px,${(y1-y0)*.35-60}px) rotate(${i%2?-8:8}deg) scale(.9)`,opacity:1,offset:.5},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.55)`,opacity:0}],{duration:620,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'});
+    later(()=>{spads[i].classList.add('on','hit');later(()=>spads[i].classList.remove('hit'),220)},560);
+  },1150+i*95));
+  later(()=>{if(curIsSlash())slashRun()},5600);
+}
+const curIsSlash=()=>slides[cur]&&slides[cur].id==='s-slash';
+
+/* ---------- interactions ---------- */
+document.addEventListener('click',e=>{
+  const pad=e.target.closest('.pad');
+  if(pad&&!pad.closest('.sl-pads')){pad.classList.add('hit');if(!pad.closest('.cues,.notes'))pad.classList.toggle('on');setTimeout(()=>pad.classList.remove('hit'),200);return}
+  const st=e.target.closest('.st'); if(st){st.classList.toggle('on');return}
+  const sb=e.target.closest('.seg button'); if(sb){[...sb.parentNode.children].forEach(b=>b.classList.toggle('on',b===sb));const sp=sb.closest('.split');if(sb.dataset.n&&sp)sp.dataset.n=sb.dataset.n;return}
+  const ms=e.target.closest('.ms'); if(ms){ms.classList.toggle('on');if(!ms.classList.contains('solo'))ms.closest('.stem').classList.toggle('muted',ms.classList.contains('on'));return}
+  const tg=e.target.closest('.tgl'); if(tg){const dk=tg.closest('.dk');dk.classList.toggle('paused');tg.innerHTML=ic('play')+(dk.classList.contains('paused')?'Play':'Пауза');return}
+  const lp=e.target.closest('.loops .btn'); if(lp){[...lp.parentNode.children].forEach(b=>b.classList.toggle('on',b===lp));return}
+  const rb=e.target.closest('.recbtn'); if(rb){const r=rb.closest('.rec');r.classList.toggle('recording');r.querySelector('.mono.s').textContent=r.classList.contains('recording')?'● идёт запись · микрофон':'запись остановлена';return}
+  const so=e.target.closest('.sortb'); if(so){sortSet(so.closest('.sets'));return}
+  const ck=e.target.closest('.chk'); if(ck){const g=ck.closest('.game'),v=+g.querySelector('input').value,res=g.querySelector('.res');
+    const d=v-112;res.classList.toggle('ok',Math.abs(d)<=2);res.textContent=Math.abs(d)<=2?'Ровно в такт! Шаги совпали ✓':d<0?'Второй отстаёт — чуть быстрее':'Второй спешит — чуть медленнее';return}
+});
+document.addEventListener('input',e=>{if(e.target.matches('.tempo input')){const g=e.target.closest('.game');g.querySelector('.tv').textContent=e.target.value;g.querySelector('.l2').style.setProperty('--t',(60/e.target.value).toFixed(3)+'s');g.querySelector('.res').classList.remove('ok')}});
+
+function sortSet(root){
+  const rows=root.querySelector('.rows'),list=[...rows.children],sorted=root.dataset.sorted==='1';
+  const order=sorted?[0,1,2,3,4,5]:HARM;
+  const first=new Map(list.map(r=>[r,r.getBoundingClientRect().top]));
+  order.forEach((i,k)=>{const r=list.find(x=>+x.dataset.i===i);r.querySelector('.n').textContent=k+1;rows.appendChild(r)});
+  list.forEach(r=>{const d=(first.get(r)-r.getBoundingClientRect().top)/scale;if(d&&!RM)r.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'})});
+  root.querySelector('.ecurve').innerHTML=curve(order.map(i=>TRACKS[i]));
+  root.dataset.sorted=sorted?'0':'1';
+  root.querySelector('.sortb').innerHTML=ic('sort')+(sorted?'Отсортировать гармонично':'Вернуть порядок');
+}
+
+/* sequencer playhead + rec timer (active slide only) */
+let step=0,recSec=12;
+setInterval(()=>{if(RM)return;const s=slides[cur];if(!s)return;step=(step+1)%16;
+  $$('.seq',s).forEach(q=>q.querySelectorAll('.sq-r').forEach(r=>{const b=r.querySelectorAll('.st');b.forEach((x,i)=>x.classList.toggle('cur',i===step))}));
+},150);
+setInterval(()=>{const s=slides[cur];if(!s)return;$$('.rec.recording',s).forEach(r=>{recSec++;r.querySelector('.rt').textContent='00:'+String(recSec%60).padStart(2,'0')})},1000);
+
+/* ---------- navigation ---------- */
+const stage=$('#stage'), slides=$$('.slide'), N=slides.length;
+let cur=-1, scale=1;
+function fit(){scale=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*scale)/2}px,${(innerHeight-1080*scale)/2}px) scale(${scale})`}
+function go(n){
+  n=Math.max(0,Math.min(N-1,n)); if(n===cur)return;
+  if(slides[cur])slides[cur].classList.remove('active');
+  cur=n; slides[cur].classList.add('active');
+  $('#hud').innerHTML=`<b>${String(cur+1).padStart(2,'0')}</b> / ${N}`;
+  $('#progbar').style.width=((cur+1)/N*100)+'%';
+  $$('#dots button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.setAttribute('aria-current',i===cur?'true':'false')});
+  $('#prevBtn').disabled=cur===0; $('#nextBtn').disabled=cur===N-1;
+  history.replaceState(null,'','#'+(cur+1)+(document.body.classList.contains('dark')?'-dark':''));
+  if(curIsSlash()){RM?slashFinal():slashRun()}else slashReset();
+}
+function theme(){document.body.classList.toggle('dark');history.replaceState(null,'','#'+(cur+1)+(document.body.classList.contains('dark')?'-dark':''))}
+addEventListener('keydown',e=>{
+  if(e.target.matches('input')&&/Arrow/.test(e.key))return;
+  const k=e.key;
+  if((k===' '||k==='Enter')&&e.target.closest('button'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0); else if(k==='End')go(N-1);
+  else if(k==='f'||k==='F'||k==='а'||k==='А'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+  else if(k==='t'||k==='T'||k==='е'||k==='Е')theme();
+});
+$('#themeBtn').addEventListener('click',theme);
+/* buttons + dots */
+$('#prevBtn').addEventListener('click',()=>go(cur-1));
+$('#nextBtn').addEventListener('click',()=>go(cur+1));
+const slideTitle=sl=>{const l=sl.querySelector('.lbl');return l?l.textContent.trim():'KATANA LAB'};
+$('#dots').innerHTML=slides.map((sl,i)=>`<button data-i="${i}" data-t="${String(i+1).padStart(2,'0')} · ${slideTitle(sl)}" aria-label="Слайд ${i+1}"><i></i></button>`).join('');
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+/* wheel / trackpad: one gesture = one slide */
+let wLock=false,wAcc=0,wIdle=null,wAt=0;
+addEventListener('wheel',e=>{
+  if(e.ctrlKey)return; // pinch-zoom
+  e.preventDefault();
+  const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+  const px=e.deltaMode===1?d*16:e.deltaMode===2?d*400:d;
+  clearTimeout(wIdle); wIdle=setTimeout(()=>{wLock=false;wAcc=0},250);
+  if(wLock){ // a new, stronger flick after a pause in the inertia tail starts a new gesture
+    if(Date.now()-wAt>900&&Math.abs(px)>60&&Math.abs(px)>Math.abs(wAcc)*2.5){wLock=false;wAcc=0}else{wAcc=px;return}
+  }
+  wAcc+=px;
+  if(Math.abs(wAcc)>=40){go(cur+(wAcc>0?1:-1));wLock=true;wAt=Date.now();wAcc=px}
+},{passive:false});
+/* touch swipe: horizontal or vertical */
+let tx=null,ty=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(!e.target.closest('input')){if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>50)go(cur+(dx<0?1:-1));else if(Math.abs(dy)>50)go(cur+(dy<0?1:-1));}tx=ty=null},{passive:true});
+addEventListener('resize',fit);
+const h=location.hash.slice(1); if(/dark/.test(h)||/theme=dark/.test(location.search))document.body.classList.add('dark');
+fit(); fitMinis(); go((parseInt(h)||1)-1);
+document.fonts&&document.fonts.ready.then(fitMinis);
+})();
+</script>
+</body>
+</html>
